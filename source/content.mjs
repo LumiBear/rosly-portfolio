@@ -6,7 +6,7 @@ export const person = {
   email: 'roslytav@gmail.com',
   linkedin: 'https://www.linkedin.com/in/roslytavarez',
   tagline:
-    'I turn research, brand insight, and complex moments into intuitive digital experiences people genuinely enjoy using.',
+    'I turn research and brand insight into digital experiences that feel simple to use.',
   signoff: 'Big ideas, made useful.',
 };
 
@@ -40,8 +40,8 @@ export const projects = [
         id: 'research', step: 'Research', title: 'Reading the literature before talking to anyone.',
         blocks: [
           { t: 'p', text: 'I started with secondary research so I could walk into interviews with sharper questions. Three frameworks shaped everything after: Temporal Motivation Theory, Affect Regulation Theory, and Implementation Intentions. Read together, they describe procrastination as a short-term mood repair. Students put a task off because doing so makes them feel better right now.' },
-          { t: 'stats', items: [['80–95%', 'of college students procrastinate'], ['~50%', 'do it chronically'], ['60%', 'of productivity apps are abandoned within 30 days']] },
-          { t: 'bars', items: [['Procrastinate', 88, '80–95%'], ['Do it chronically', 50, '~50%'], ['Apps abandoned in 30 days', 60, '60%']] },
+          { t: 'stats', items: [['80-95%', 'of college students procrastinate'], ['~50%', 'do it chronically'], ['60%', 'of productivity apps are abandoned within 30 days']] },
+          { t: 'bars', items: [['Procrastinate', 88, '80-95%'], ['Do it chronically', 50, '~50%'], ['Apps abandoned in 30 days', 60, '60%']] },
           { t: 'p', text: 'That last number reframed the brief. Students do download tools that promise to help. They quit them because opening one more app adds friction at the exact moment they are already looking for an exit.' },
           { t: 'figure', img: 'canvas/science', caption: 'The evidence base I mapped each feature against: strategy, scientific basis, source, and expected effect.' },
         ],
@@ -122,9 +122,9 @@ export const projects = [
         ],
       },
       {
-        id: 'reflection', step: 'Reflection', title: 'Good UX can solve emotional problems.',
+        id: 'reflection', step: 'Reflection', title: 'Lowering the cost of starting.',
         blocks: [
-          { t: 'p', text: 'This project changed how I scope problems. Procrastination isn’t fixed with a better calendar. It’s eased by lowering the emotional cost of starting, then building momentum with small, concrete wins the student can see.' },
+          { t: 'p', text: 'This project changed how I scope problems. A better calendar does not fix procrastination. Lowering the emotional cost of starting does, and small, concrete wins the student can see build momentum from there.' },
           { t: 'p', text: 'Next, I would run a longer diary study to see whether students keep using Focus Mode after the novelty fades, and test whether instructors would want an opt-in view of anonymized class-wide sticking points.' },
         ],
       },
@@ -142,7 +142,7 @@ export const projects = [
     kind: 'Service & product concept',
     tags: ['Survey research', 'Concept development', 'Pitch'],
     role: 'UX designer & coordinator',
-    timeline: 'Jan – Mar 2026',
+    timeline: 'Jan to Mar 2026',
     team: 'Team Cré (L’Oréal Brandstorm)',
     tools: 'Google Forms, Blender, Canva',
     cover: 'reverdi/cover',
@@ -177,7 +177,7 @@ export const projects = [
         id: 'research', step: 'Survey research', title: 'Would people actually test their own skin?',
         blocks: [
           { t: 'p', text: 'Personalization was the riskiest assumption. Our concept asked customers to use pH strips, oil blots, and temperature strips, then share the results through an app. I designed a survey to test interest, willingness to use at-home tools, price tolerance, and privacy comfort.' },
-          { t: 'stats', items: [['72 / 75', 'were very or somewhat interested in a fragrance matched to their body chemistry'], ['57%', 'would pay $50–$100; another 19% would pay $100–$150'], ['75%', 'would feel more comfortable if data were encrypted and never stored']] },
+          { t: 'stats', items: [['72 / 75', 'were very or somewhat interested in a fragrance matched to their body chemistry'], ['57%', 'would pay $50-$100; another 19% would pay $100-$150'], ['75%', 'would feel more comfortable if data were encrypted and never stored']] },
           { t: 'figure', img: 'reverdi/survey', caption: 'Responses coming in: privacy concerns, preferred personalization inputs, and comfort with encrypted data.', medium: true },
           { t: 'p', text: 'The privacy questions changed the product. Misuse of personal data and data privacy were the top concerns, and most people preferred personalization based on both physical skin tests and lifestyle questions. That pushed us toward a design where results stay on the customer’s side and only the formula is shared.' },
         ],
@@ -259,7 +259,7 @@ export const projects = [
         blocks: [
           { t: 'p', text: 'I wrote research questions across three areas before designing anything: how roommates split chores today, how visibility affects motivation and shame, and whether people can find and tap the right spot on the first try.' },
           { t: 'columns', items: [
-            { h: 'Methods', list: ['Interviews with 5–8 people who live with roommates', 'Short survey on chore habits and conflict', '1–2 week diary study', 'Audit of existing chore apps', 'Paper-and-sticker usability tests'] },
+            { h: 'Methods', list: ['Interviews with 5-8 people who live with roommates', 'Short survey on chore habits and conflict', '1-2 week diary study', 'Audit of existing chore apps', 'Paper-and-sticker usability tests'] },
             { h: 'Stakeholders', list: ['Roommates and the household organizer', 'Guests using the no-app fallback', 'Landlords who care about adhesive on surfaces', 'NFC hardware and platform constraints'] },
             { h: 'Reading', list: ['The Second Shift, Arlie Hochschild', 'Fair Play, Eve Rodsky', 'The Design of Everyday Things, Don Norman', 'NN/g on diary studies and heuristics'] },
           ] },
@@ -332,7 +332,7 @@ export const projects = [
       {
         id: 'overview', step: 'Overview', title: 'Good food, bad timing.',
         blocks: [
-          { t: 'lead', text: 'Grocery stores throw out food that is still safe to eat, and food banks spend their days chasing it. The gap between them is not willingness. It is coordination: who is coming, when, with what, and whether the yogurt has been sitting in a warm van for an hour.' },
+          { t: 'lead', text: 'Grocery stores throw out food that is still safe to eat, and food banks spend their days chasing it. The gap between them is coordination: who is coming, when, with what, and whether the yogurt has been sitting in a warm van for an hour.' },
           { t: 'p', text: 'This semester-long team project started with a broad question about food waste and narrowed, through research, to one moment: the handoff between a store, a driver, and the food bank waiting on the other end.' },
           { t: 'note', text: 'This case study is in progress. We have finished research, ideation, and the first round of wireframes. Usability testing comes next, and this page will grow with it.' },
         ],
@@ -347,7 +347,7 @@ export const projects = [
       {
         id: 'competitive', step: 'Competitive analysis', title: 'Lots of apps for shoppers. Almost nothing for the people moving the food.',
         blocks: [
-          { t: 'p', text: 'The problem is not a shortage of food. In 2024, the U.S. produced far more surplus food than it gave away, while millions of people went without enough to eat.' },
+          { t: 'p', text: 'In 2024, the U.S. produced far more surplus food than it gave away, while millions of people went without enough to eat.' },
           { t: 'stats', items: [['70M tons', 'of surplus food in the U.S. in 2024, about 29% of the food supply'], ['<2%', 'of that surplus was donated'], ['$26.9B', 'of surplus food from grocery retail alone'], ['48M', 'people faced food insecurity in 2024']] },
           { t: 'note', text: 'Sources: <a href="https://refed.org/uploads/2026-food-waste-report-design-final-1.pdf" target="_blank" rel="noopener">ReFED U.S. Food Waste Report 2026</a> and <a href="https://refed.org/uploads/by-sector-retail-1.pdf" target="_blank" rel="noopener">ReFED retail fact sheet</a> (2024 data); USDA figures via <a href="https://www.feedingamerica.org/about-us/press-room/Map-the-Meal-Gap-2026" target="_blank" rel="noopener">Feeding America, Map the Meal Gap 2026</a>.' },
           { t: 'p', text: 'So where are the tools that move that food? Each of us audited one product feature by feature against a shared list of capabilities. I took <b>Too Good To Go</b>, the surplus-food marketplace. My teammates covered HelloFresh, Plentiful, and Misfits Market.' },
@@ -428,7 +428,7 @@ export const projects = [
             { img: 'freshroute/driver-nav', caption: 'Driving view: directions in the middle, the ETA ring top right. Everything else stays out of the way while the van moves.' },
           ] },
           { t: 'figure', img: 'freshroute/manager-incoming', caption: 'Food bank view: every truck on its way, its ETA, what is on it, and how long the cold items have been out.' },
-          { t: 'note', text: 'Wireframes are grayscale on purpose. This round tested structure and content, not visual style.' },
+          { t: 'note', text: 'Wireframes are grayscale on purpose, because this round tested structure and content.' },
         ],
       },
       {
@@ -440,7 +440,7 @@ export const projects = [
             '<b>Success measures:</b> less time waiting at the dock, deliveries prepped before the truck arrives, and less food spoiled during handoff.',
             '<b>Later:</b> item logging at the store, so donations arrive already sorted by category and expiration date.',
           ] },
-          { t: 'quote', text: 'The best idea on our board was not the most impressive one. It was the one that answered the question everyone kept asking: when is the truck getting here?', by: 'What this project has taught me so far' },
+          { t: 'quote', text: 'The best idea on our board answered the question everyone kept asking: when is the truck getting here?', by: 'What this project has taught me so far' },
         ],
       },
     ],
@@ -455,13 +455,13 @@ export const about = {
     'I’m bilingual in English and Spanish, and I’m currently looking for UX and product design internships for summer 2027, plus part-time work during the school year.',
   ],
   experience: [
-    { org: 'University of North Texas', role: 'Union Arts Associate', when: 'Jan 2026 – Present', points: ['Raised student event attendance 10% with targeted visual promotion for 5+ live campus events.', 'Improved the gallery experience for 100+ daily visitors by applying visual hierarchy to exhibition layouts.', 'Led hands-on design workshops that translate technical concepts into clear lessons.'] },
-    { org: 'Kickstart Marketing Lab Foundation', role: 'UX Design Intern', when: 'Mar – Jun 2026', points: ['Led a full website redesign end to end while managing stakeholder communication.', 'Delivered design documentation and ran handoff meetings for the incoming team.', 'Restructured information architecture and visual design for a scalable final product.'] },
-    { org: 'L’Oréal Brandstorm 2026', role: 'UX Designer & Coordinator', when: 'Jan – Mar 2026', points: ['Synthesized 75+ participant responses into product requirements and concept iterations.', 'Delivered a live concept pitch to L’Oréal industry judges.'] },
+    { org: 'University of North Texas', role: 'Union Arts Associate', when: 'Jan 2026 to Present', points: ['Raised student event attendance 10% with targeted visual promotion for 5+ live campus events.', 'Improved the gallery experience for 100+ daily visitors by applying visual hierarchy to exhibition layouts.', 'Led hands-on design workshops that translate technical concepts into clear lessons.'] },
+    { org: 'Kickstart Marketing Lab Foundation', role: 'UX Design Intern', when: 'Mar to Jun 2026', points: ['Led a full website redesign end to end while managing stakeholder communication.', 'Delivered design documentation and ran handoff meetings for the incoming team.', 'Restructured information architecture and visual design for a scalable final product.'] },
+    { org: 'L’Oréal Brandstorm 2026', role: 'UX Designer & Coordinator', when: 'Jan to Mar 2026', points: ['Synthesized 75+ participant responses into product requirements and concept iterations.', 'Delivered a live concept pitch to L’Oréal industry judges.'] },
   ],
   roles: ['Adobe Student Ambassador'],
   education: { school: 'University of North Texas', degree: 'BFA, UX Design · Advertising minor', when: 'Expected May 2029' },
-  honors: ['President’s List, 4.0 GPA (Spring 2026)', 'UNT Excellence Scholarship (2025)', 'Voertman-Ardoin Scholarship in Art (2026–27)'],
+  honors: ['President’s List, 4.0 GPA (Spring 2026)', 'UNT Excellence Scholarship (2025)', 'Voertman-Ardoin Scholarship in Art (2026-27)'],
   toolbox: ['Figma', 'Framer', 'Miro / FigJam', 'Adobe Illustrator', 'Photoshop', 'InDesign', 'Blender', 'HTML / CSS'],
   certifications: ['IBM Enterprise Design Thinking Practitioner (2026)', 'UX Research at Scale: Surveys, Analytics, Online Testing (2026)', 'Figma: Designing with Variables and Conditionals (2026)', 'Adobe Illustrator (2024)'],
 };

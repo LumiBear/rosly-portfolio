@@ -22,7 +22,7 @@ const fig = (b, cls = '') => `<figure><div class="fig ${cls} rv"><img src="${IMG
 
 const STEPS = [
   { img: 'solution', n: '01 · In store', t: 'Test, talk, then blend.', p: 'The visit starts with the body and ends with a scent made for it.', items: B('experience', 0).items[0].list },
-  { img: 'render', n: '02 · At home', t: 'A kit that keeps the idea going.', p: 'Testing continues at home, and the bottle is built to be refilled instead of replaced.', items: B('experience', 0).items[1].list },
+  { img: 'render', n: '02 · At home', t: 'A kit for testing at home.', p: 'Testing continues at home, and the bottle is built to be refilled instead of replaced.', items: B('experience', 0).items[1].list },
   { img: 'data', n: '03 · Companion app', t: 'Where the formula and the data live.', p: 'Results stay on the customer’s side and only the formula is shared, a direct result of the privacy survey.', items: B('experience', 0).items[2].list },
 ];
 const stats = B('research', 1).items;
