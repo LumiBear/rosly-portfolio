@@ -435,23 +435,82 @@ function caseStudy(p) {
 /* ───────── about ───────── */
 function aboutPage() {
   const body = `
-<section class="about" style="${tint('home')}">
-  <div class="about__grid">
-    <div class="about__text">
-      <p class="label" data-hero>About me</p>
-      <h1 class="about__title">Hi, I’m Rosly.</h1>
-      <p class="lead" data-reveal="rise">${about.intro}</p>
-      ${about.more.map((t) => `<p data-reveal="rise">${t}</p>`).join('')}
-      <div class="about__cta" data-reveal="rise">
-        <button type="button" class="btn" ${resumeAttrs}>View résumé</button>
-        <a class="btn btn--glass" href="/files/RoslyTavarez_Resume.pdf" download="RoslyTavarez_Resume.pdf">${icon('download')} Download PDF</a>
-        <button type="button" class="btn btn--glass" data-contact>Get in touch</button>
+<section class="scrap" aria-labelledby="scrap-h">
+  <h1 id="scrap-h" class="sr">About Rosly Tavarez</h1>
+
+  <div class="folder" data-reveal="rise">
+    <span class="folder__tab">UX Designer</span>
+    <div class="folder__back"></div>
+    <div class="folder__sheet">
+      <p class="folder__by">Designed by ${person.name}</p>
+      <figure class="clip-photo" data-drag>
+        <img src="/assets/img/home/badge.webp" alt="Rosly Tavarez" width="640" height="800" draggable="false">
+        <img class="clip-photo__clip" src="/assets/deco/paperclip.svg" alt="" aria-hidden="true" draggable="false">
+      </figure>
+    </div>
+    <div class="folder__vellum">
+      <canvas class="pixscript" data-pixscript="Portfolio" aria-label="Portfolio" role="img"></canvas>
+      <span class="folder__year">2026</span>
+      <div class="folder__foot"><a href="${person.linkedin}" target="_blank" rel="noopener">in/roslytavarez</a><a href="mailto:${person.email}">${person.email}</a></div>
+    </div>
+    <img class="doily doily--a" src="/assets/deco/doily.svg" alt="" aria-hidden="true" data-drag draggable="false">
+  </div>
+
+  <div class="spread" data-reveal="rise">
+    <div class="loose" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="page page--l">
+      <span class="page__script page__script--about" aria-hidden="true">About</span>
+      <div class="vellum">
+        <div class="vellum__col">
+          <h3>work experience</h3>
+          ${about.experience.map((x) => `<p><span class="tag">[${x.role.toLowerCase()}]</span><b>${x.org}</b>${x.when}</p>`).join('')}
+          <p><span class="tag">[ambassador]</span><b>Adobe</b>Aug 2026 to Present</p>
+          <h3>skills</h3>
+          <p class="list">ux research<br>interaction design<br>prototyping<br>brand identity<br>visual design<br>usability testing</p>
+        </div>
+        <div class="vellum__col">
+          <h3>language</h3>
+          <p class="list">english<br>spanish</p>
+          <h3>software</h3>
+          <p class="list">${about.toolbox.join('<br>')}</p>
+        </div>
       </div>
     </div>
-    <div class="about__art" data-hero-art>
-      <span class="blobs" aria-hidden="true"><b></b><b></b><b></b></span>
-      <span class="about__photo">${img('about/street', { eager: true, sizes: '(min-width: 900px) 34vw, 80vw', alt: 'Rosly Tavarez' })}</span>
-      <span class="about__caption"><span class="about__caption-name">Rosly Tavarez</span><span class="about__caption-role">UX Designer · UNT ’29</span></span>
+    <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="page page--r">
+      <div class="tape-note">
+        <img class="tape-note__clip" src="/assets/deco/paperclip.svg" alt="" aria-hidden="true">
+        <p>I’m a UX designer and fine artist based in Denton, Texas.</p>
+        <p>I don’t wait to be told a problem exists. I notice the things nobody’s looking at, then design my way to a fix that feels simple.</p>
+      </div>
+      <figure class="polaroid" data-drag>
+        ${img('about/street', { sizes: '220px', alt: 'Rosly Tavarez' })}
+      </figure>
+      <div class="page__info">
+        <h3>education</h3>
+        <p><span class="tag">[bfa]</span><b>UX Design @ ${about.education.school}</b>Advertising minor · ${about.education.when.replace('Expected ', 'expected ')}</p>
+        <h3>awards</h3>
+        <p class="list">${about.honors.join('<br>')}</p>
+      </div>
+      <div class="nametag" data-drag>
+        <span class="nametag__hi">Hi, my name is</span>
+        <span class="nametag__name">${person.name}</span>
+        <span class="nametag__sm">${person.email}<br>Denton, Texas</span>
+      </div>
+      <span class="page__script page__script--me" aria-hidden="true">Me</span>
+    </div>
+  </div>
+  <p class="scrap__hint" aria-hidden="true">psst: the photos, lace and name tag can be moved around</p>
+</section>
+
+<section class="about" style="${tint('home')}">
+  <div class="about__text about__text--wide">
+    <p class="lead" data-reveal="rise">${about.intro}</p>
+    ${about.more.map((t) => `<p data-reveal="rise">${t}</p>`).join('')}
+    <div class="about__cta" data-reveal="rise">
+      <button type="button" class="btn" ${resumeAttrs}>View résumé</button>
+      <a class="btn btn--glass" href="/files/RoslyTavarez_Resume.pdf" download="RoslyTavarez_Resume.pdf">${icon('download')} Download PDF</a>
+      <button type="button" class="btn btn--glass" data-contact>Get in touch</button>
     </div>
   </div>
 
