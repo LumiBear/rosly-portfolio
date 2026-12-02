@@ -367,7 +367,8 @@ ${tracks()}
 
 <section class="intro">
   <p class="label">A little about me</p>
-  <p class="intro__text" data-reveal="rise">I study UX design and advertising at UNT, and I’m drawn to problems where feelings get in the way: the blank page, the cluttered feed, the chore nobody admits to skipping.</p>
+  <p class="intro__text" data-reveal="rise">I don’t wait to be told a problem exists. I tend to naturally notice things nobody’s looking at, and then fix them.</p>
+  <p class="intro__more" data-reveal="rise">I study UX design and advertising at UNT, and I’m drawn to problems where feelings get in the way: the blank page, the cluttered feed, the chore nobody admits to skipping.</p>
   <a class="btn btn--glass" href="/about/">More about me ${icon('arrow')}</a>
 </section>`;
   return shell({ title: 'Rosly Tavarez · UX Designer', desc: person.tagline, body, page: 'home', current: 'work' });

@@ -755,3 +755,4 @@ body.page-home .poster__link { background: rgba(255, 249, 239, .72); -webkit-bac
 .aura b:nth-child(3) { background: radial-gradient(circle, rgba(255,192,218,.7) 0, rgba(255,192,218,.25) 45%, transparent 70%); }
 .aura b:nth-child(4) { opacity: .8; background: radial-gradient(circle, #FFEAA0 0, rgba(255,234,160,.4) 45%, transparent 70%); }
 .aura b:nth-child(5) { background: radial-gradient(circle, #FFE0D0 0, rgba(255,214,228,.5) 50%, transparent 72%); }
+.intro__more { font-size: clamp(16px, 1.3vw, 19px); color: var(--ink-2); max-width: 56ch; margin-bottom: 8px; }
