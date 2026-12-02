@@ -750,12 +750,43 @@
     }, { passive: true });
   }
 
+  /* ───────── about: pixel-script title + movable scrapbook pieces ───────── */
+  function scrapbook() {
+    document.querySelectorAll('[data-pixscript]').forEach((cv) => {
+      const draw = () => {
+        const txt = cv.dataset.pixscript;
+        const fs = 19, ctx = cv.getContext('2d');
+        ctx.font = `${fs}px "Pinyon Script"`;
+        const w = Math.ceil(ctx.measureText(txt).width) + 8;
+        cv.width = w; cv.height = Math.ceil(fs * 1.25);
+        ctx.font = `${fs}px "Pinyon Script"`;
+        ctx.fillStyle = '#8f8a83'; ctx.textBaseline = 'middle';
+        ctx.fillText(txt, 3, cv.height / 2 + 1);
+      };
+      (document.fonts ? document.fonts.load('19px "Pinyon Script"') : Promise.resolve()).then(draw, draw);
+    });
+    document.querySelectorAll('[data-drag]').forEach((el) => {
+      let sx, sy, ox = 0, oy = 0, id = null;
+      const set = () => { el.style.translate = `${ox}px ${oy}px`; };
+      el.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault(); id = e.pointerId; el.setPointerCapture(id);
+        sx = e.clientX - ox; sy = e.clientY - oy;
+        el.classList.add('is-dragging'); sfx('grab');
+      });
+      el.addEventListener('pointermove', (e) => { if (e.pointerId !== id) return; ox = e.clientX - sx; oy = e.clientY - sy; set(); });
+      const up = (e) => { if (e.pointerId !== id) return; id = null; el.classList.remove('is-dragging'); sfx('clack'); };
+      el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+      el.addEventListener('dblclick', () => { ox = 0; oy = 0; if (!reduced) gsap.fromTo(el, { scale: 1.05 }, { scale: 1, duration: 0.4 }); set(); sfx('swoosh'); });
+    });
+  }
+
   /* ───────── boot ───────── */
   const start = () => {
     if (!reduced) { intro(); reveals(); }
     root.classList.add('reveal-ready');
     timeline(); workPreview(); polaroid(); clock(); cursorGlass(); folders();
-    picker(); notes(); magnets(); playWall(); aura();
+    picker(); notes(); magnets(); playWall(); aura(); scrapbook();
     ScrollTrigger.refresh();
   };
   if (document.fonts && document.fonts.ready) {
