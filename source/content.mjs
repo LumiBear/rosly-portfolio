@@ -10,6 +10,41 @@ export const person = {
   signoff: 'Big ideas, made useful.',
 };
 
+// "Who's visiting?" picker on the home page. Swap badge.photo for the final ID badge image later.
+export const visit = {
+  badge: {
+    photo: 'home/badge.webp',
+    id: 'RT-2029',
+    title: 'Design pass',
+    status: 'Open to internships',
+    stats: [['4', 'case studies'], ['6', 'side projects'], ['4.0', 'GPA']],
+  },
+  heading: 'Who’s visiting?',
+  sub: 'Pick the pass that sounds like you. I’ll show you what matters most. Switch anytime.',
+  visitors: [
+    { key: 'recruiter', label: 'Recruiter', text: 'The one-minute version: who I am, what I’ve done, and when I’m free.', time: '1 min' },
+    { key: 'lead', label: 'Design lead', text: 'The work itself: research, decisions, and how I got there.', time: '10+ min' },
+    { key: 'friend', label: 'Friend or fellow creative', text: 'The fun stuff: posters, brand work, and side quests.', time: '3 min' },
+  ],
+  recruiter: {
+    title: 'The one-minute version.',
+    facts: [
+      ['Role', 'UX / product design intern'],
+      ['School', 'University of North Texas · BFA UX Design, Advertising minor'],
+      ['Available', 'Summer 2027 internships, plus part-time roles during the school year'],
+      ['Based in', 'Denton, TX · open to remote or relocating'],
+    ],
+    wins: [
+      ['82', 'SUS score on my Canvas Focus Mode prototype'],
+      ['75+', 'participant responses turned into requirements for L’Oréal Brandstorm'],
+      ['4.0', 'GPA, President’s List (Spring 2026)'],
+    ],
+    start: 'canvas',
+  },
+  lead: { title: 'Start with Canvas. It shows my process best.', text: 'Each case study follows the same arc: research, the decision that changed the brief, and what testing taught me. Pick any folder below.' },
+  friend: { title: 'Come see what I make for fun.', text: 'Posters, brand identities, Instagram carousels and a trivia game I’m building. It’s the part of my portfolio I’d show you first in person.' },
+};
+
 export const projects = [
   /* ───────────────────────── CANVAS ───────────────────────── */
   {

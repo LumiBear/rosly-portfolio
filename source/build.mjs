@@ -1,7 +1,7 @@
 // Static site generator for Rosly's portfolio (glass edition). Run: node build.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import { person, projects, about, play } from './content.mjs';
+import { person, projects, about, play, visit } from './content.mjs';
 
 const OUT = process.env.OUT || new URL('../site', import.meta.url).pathname;
 const meta = JSON.parse(fs.readFileSync(new URL('./imgmeta.json', import.meta.url)));
@@ -210,6 +210,7 @@ function shell({ title, desc, body, page, current, ogImage = '/assets/img/home/f
 <script defer src="/assets/vendor/SplitText.min.js"></script>
 <script defer src="/assets/vendor/Flip.min.js"></script>
 <script defer src="/assets/vendor/lenis.min.js"></script>
+<script defer src="/assets/js/fx.js?v=${VERSION}"></script>
 <script defer src="/assets/js/site.js?v=${VERSION}"></script>
 </head>
 <body class="page-${page}">
@@ -235,6 +236,109 @@ function glassFolder(key, { inner = '', label = '', thumb = '', seed = 1 } = {})
   </span>`;
 }
 
+/* ───────── home: lanyard ID badge + "who's visiting?" ───────── */
+function barcode(seed = 7) {
+  let s = seed, x = 0, bars = '';
+  const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  while (x < 118) { const w = r() > 0.6 ? 3 : r() > 0.5 ? 2 : 1; bars += `<rect x="${x}" y="0" width="${w}" height="26"/>`; x += w + 1 + Math.floor(r() * 2); }
+  return `<svg class="badge__code" viewBox="0 0 120 26" aria-hidden="true">${bars}</svg>`;
+}
+
+function visitHero() {
+  const b = visit.badge;
+  const strapText = Array(8).fill('ROSLY TAVAREZ ✦ UX DESIGN ✦ ').join('');
+  const tickets = visit.visitors.map((v, i) => `<li>
+      <button type="button" class="ticket" data-pick="${v.key}" data-sfx="none">
+        <span class="ticket__main">
+          <span class="ticket__im">I’m a</span>
+          <span class="ticket__label">${v.label}</span>
+          <span class="ticket__text">${v.text}</span>
+          <span class="ticket__time"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>${v.time}</span>
+        </span>
+        <span class="ticket__stub" aria-hidden="true"><span class="ticket__n">${String(i + 1).padStart(2, '0')}</span>${icon('arrow')}</span>
+      </button>
+    </li>`).join('');
+  return `<section class="visit" id="visit" data-picker style="${tint('hero')}">
+  <span class="blobs visit__blobs" aria-hidden="true"><b></b><b></b><b></b></span>
+  <div class="lanyard" data-lanyard>
+    <div class="lanyard__rig" data-rig>
+      <span class="lanyard__strap" aria-hidden="true"><span>${strapText}</span></span>
+      <div class="badge" data-badge aria-label="ID badge for Rosly Tavarez, UX designer. Drag it to swing." role="img">
+        <span class="badge__clip" aria-hidden="true"></span>
+        <div class="badge__card">
+          <div class="badge__top"><span>${b.title}</span><span>${b.id}</span></div>
+          <div class="badge__photo">
+            <img src="/assets/img/${b.photo}" width="640" height="800" alt="Portrait of Rosly Tavarez" draggable="false" fetchpriority="high">
+            <span class="badge__scan" data-scan aria-hidden="true"></span>
+            <span class="badge__stamp" data-stamp aria-hidden="true">Access<br>granted</span>
+          </div>
+          <div class="badge__body">
+            <p class="badge__name">${person.name}</p>
+            <p class="badge__role">UX Designer <span class="badge__open"><i></i>${b.status}</span></p>
+            <dl class="badge__stats">${b.stats.map(([n, l]) => `<div><dt>${n}</dt><dd>${l}</dd></div>`).join('')}</dl>
+            <p class="badge__access"><span>Access</span><b data-access><i></i><span>Awaiting scan</span></b></p>
+            <div class="badge__foot"><span class="badge__sig">Rosly</span>${barcode(11)}</div>
+          </div>
+          <span class="badge__shine" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+    <p class="visit__drag" aria-hidden="true">grab my badge →<br>give it a swing</p>
+  </div>
+  <div class="visit__pick">
+    <h1 class="label visit__kicker" data-hero>${person.name} · UX designer</h1>
+    <p class="visit__h" data-hero data-notes>${visit.heading}</p>
+    <p class="visit__sub" data-hero>${visit.sub}</p>
+    <ol class="tickets" data-hero>${tickets}</ol>
+    <button type="button" class="visit__guest" data-pick="guest" data-sfx="none" data-hero>Just looking? Take a guest pass ${icon('arrow')}</button>
+  </div>
+</section>`;
+}
+
+function tracks() {
+  const r = visit.recruiter;
+  const start = projects.find((p) => p.slug === r.start) || projects[0];
+  const playThumbs = play.design.projects.slice(0, 4).map((p) => {
+    const slug = p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return `<a class="track__thumb" href="/play/#${slug}">${img(p.imgs[0][0], { sizes: '220px', alt: p.title })}<span>${p.title}</span></a>`;
+  }).join('');
+  return `<section class="tracks" id="tracks" aria-live="polite">
+  <div class="track glass glass--strong" data-track="recruiter" hidden>
+    <p class="label">Viewing as recruiter</p>
+    <h2 class="track__h">${r.title}</h2>
+    <div class="track__grid">
+      <dl class="track__facts">${r.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      <ul class="track__wins">${r.wins.map(([n, l]) => `<li><b data-count="${n}">${n}</b><span>${l}</span></li>`).join('')}</ul>
+    </div>
+    <div class="track__cta">
+      <button class="btn" type="button" ${resumeAttrs}>${icon('download')} Résumé</button>
+      <button class="btn btn--glass" type="button" data-contact>Contact me</button>
+      <a class="btn btn--glass" href="${person.linkedin}" target="_blank" rel="noopener">LinkedIn ${icon('out')}</a>
+      <a class="track__link" href="/work/${start.slug}/">Short on time? Read ${start.title} ${icon('arrow')}</a>
+    </div>
+  </div>
+  <div class="track glass glass--strong" data-track="lead" hidden>
+    <p class="label">Viewing as design lead</p>
+    <h2 class="track__h">${visit.lead.title}</h2>
+    <p class="track__p">${visit.lead.text}</p>
+    <div class="track__cta">
+      <a class="btn" href="/work/${start.slug}/">Open ${start.title} ${icon('arrow')}</a>
+      <a class="btn btn--glass" href="#work" data-jump>All case studies ↓</a>
+    </div>
+  </div>
+  <div class="track glass glass--strong" data-track="friend" hidden>
+    <p class="label">Viewing as a friend</p>
+    <h2 class="track__h">${visit.friend.title}</h2>
+    <p class="track__p">${visit.friend.text}</p>
+    <div class="track__thumbs">${playThumbs}</div>
+    <div class="track__cta">
+      <a class="btn" href="/play/">Go to Play ${icon('arrow')}</a>
+      <a class="btn btn--glass" href="/about/">About me</a>
+    </div>
+  </div>
+</section>`;
+}
+
 /* ───────── home ───────── */
 function home() {
   const cards = projects.map((p, i) => `<li class="poster" style="${tint(p.slug)}">
@@ -250,21 +354,8 @@ function home() {
   </li>`).join('');
 
   const body = `
-<section class="hero" style="${tint('hero')}">
-  <div class="hero__text">
-    <p class="label" data-hero>UX designer</p>
-    <h1 class="hero__name" data-hero>Rosly<br>Tavarez</h1>
-    <p class="hero__tag" data-hero>${person.tagline}</p>
-    <div class="hero__cta" data-hero>
-      <a class="btn" href="#work">See the work ${icon('arrow')}</a>
-      <button class="btn btn--glass" type="button" ${resumeAttrs}>Résumé</button>
-    </div>
-    <p class="hero__now" data-hero>Currently Union Arts Associate at UNT and an Adobe Student Ambassador. Looking for summer 2027 internships.</p>
-  </div>
-  <div class="hero__art" data-hero-art>
-    ${glassFolder('hero', { label: 'Portfolio', seed: 2 })}
-  </div>
-</section>
+${visitHero()}
+${tracks()}
 
 <section class="work" id="work" aria-labelledby="work-h">
   <div class="work__head">
@@ -385,52 +476,79 @@ function aboutPage() {
   return shell({ title: 'About · Rosly Tavarez', desc: about.intro, body, page: 'about', current: 'about' });
 }
 
-/* ───────── play / side quests ───────── */
+/* ───────── play: sidebar index + masonry wall + lightbox ───────── */
 function playPage() {
   const d = play.design;
   const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const tabs = d.projects.map((p, n) => `<button type="button" role="tab" id="tab-${slug(p.title)}" aria-controls="panel-${slug(p.title)}" aria-selected="${n === 0}" tabindex="${n === 0 ? 0 : -1}" data-tab="${slug(p.title)}"><span class="ftab__name">${p.title}</span><span class="ftab__n">${p.imgs.length}</span></button>`).join('');
-  const panels = d.projects.map((p, n) => {
-    const many = p.imgs.length > 1;
-    const slides = p.imgs.map(([id, cap], k) => `<div class="car__slide" role="group" aria-roledescription="slide" aria-label="${k + 1} of ${p.imgs.length}">${figure(id, cap, { reveal: false })}</div>`).join('');
-    const thumbs = p.imgs.map(([id, cap], k) => `<button type="button" class="car__thumb" data-go="${k}" aria-label="Show image ${k + 1}: ${esc(strip(cap))}" ${k === 0 ? 'aria-current="true"' : ''}>${img(id, { sizes: '90px', alt: '' })}</button>`).join('');
-    return `<section class="fpanel ${n === 0 ? 'is-on' : ''}" role="tabpanel" id="panel-${slug(p.title)}" aria-labelledby="tab-${slug(p.title)}">
-      <div class="fpanel__text"><p class="label">${p.kind}</p><h3>${p.title}</h3><p>${p.text}</p></div>
-      <div class="car ${many ? '' : 'car--single'}" data-car>
-        <div class="car__track" tabindex="0" aria-label="${p.title} images">${slides}</div>
-        ${many ? `<div class="car__bar"><button type="button" class="car__btn" data-prev aria-label="Previous image">${icon('back')}</button><span class="car__count" aria-live="polite"><b data-cur>1</b> / ${p.imgs.length}</span><button type="button" class="car__btn" data-next aria-label="Next image">${icon('arrow')}</button></div>
-        <div class="car__thumbs">${thumbs}</div>` : ''}
+  let n = 0;
+  const total = d.projects.reduce((a, p) => a + p.imgs.length, 0);
+  const nav = d.projects.map((p) => `<a href="#${slug(p.title)}" data-spy="${slug(p.title)}"><span>${p.title}</span><small>${String(p.imgs.length).padStart(2, '0')}</small></a>`).join('')
+    + `<a href="#side-quests" data-spy="side-quests"><span>More side quests</span><small>${String(play.quests.length).padStart(2, '0')}</small></a>`;
+  const sets = d.projects.map((p) => {
+    const items = p.imgs.map(([id, cap], k) => {
+      const m = meta[id];
+      const i = n++;
+      return `<button type="button" class="pg__item" data-pg="${i}" data-sfx="none"
+        data-full="/assets/img/${m.full}" data-src="/assets/img/${id}.webp" data-w="${m.w}" data-h="${m.h}"
+        data-set="${esc(p.title)}" data-kind="${esc(p.kind)}" data-cap="${esc(cap)}" data-k="${k + 1}" data-of="${p.imgs.length}"
+        aria-label="Open ${esc(p.title)}, ${esc(cap)}">
+        <span class="pg__frame" style="aspect-ratio:${m.w}/${m.h}">${img(id, { sizes: '(min-width: 900px) 34vw, 92vw', alt: cap })}</span>
+        <span class="pg__cap"><b>${String(i + 1).padStart(3, '0')}</b><span>${cap}</span></span>
+      </button>`;
+    }).join('');
+    return `<section class="pg__set" id="${slug(p.title)}" data-spy-target="${slug(p.title)}">
+      <div class="pg__grid">
+        <header class="pg__head"><p class="label">${p.kind}</p><h2>${p.title}</h2><p>${p.text}</p></header>
+        ${items}
       </div>
     </section>`;
   }).join('');
-  const projs = `<div class="folders" data-folders>
-      <div class="folders__tabs" role="tablist" aria-label="Graphic design projects">${tabs}</div>
-      <div class="folders__body glass">${panels}</div>
-    </div>`;
-  const quests = play.quests.map((q) => `<article class="glass card quest" data-reveal="rise">
+  const quests = play.quests.map((q) => `<article class="glass card quest">
       <p class="label">${q.status}</p>
       <h3>${q.title}</h3>
       <p>${q.body}</p>
     </article>`).join('');
+  const texts = Object.fromEntries(d.projects.map((p) => [p.title, p.text]));
   const body = `
-<section class="about play" style="${tint('play')}">
-  <p class="label" data-hero>Play</p>
-  <h1 class="about__title">Side quests.</h1>
-  <p class="lead" data-reveal="rise">${play.intro}</p>
-
-  <div class="about__sec">
-    <h2 class="h-section" data-reveal="rise">${d.title}</h2>
-    <p class="play__text" data-reveal="rise">${d.text}</p>
-    ${projs}
+<section class="pg" style="${tint('play')}">
+  <aside class="pg__side">
+    <div class="pg__sideIn">
+      <p class="label" data-hero>Play · ${total} pieces</p>
+      <h1 class="pg__title" data-hero>Side quests.</h1>
+      <p class="pg__intro" data-hero>${play.intro}</p>
+      <nav class="pg__nav" aria-label="Projects" data-hero>${nav}</nav>
+      <p class="pg__hint" data-hero>Click any piece to look closer. Use ← → to browse.</p>
+    </div>
+  </aside>
+  <div class="pg__main">
+    ${sets}
+    <section class="pg__set pg__quests" id="side-quests" data-spy-target="side-quests">
+      <h2 class="h-section">More side quests</h2>
+      <div class="quests">${quests}</div>
+    </section>
   </div>
-
-  <div class="about__sec">
-    <h2 class="h-section" data-reveal="rise">More side quests</h2>
-    <div class="quests">${quests}</div>
+</section>
+<dialog class="lb" id="lb" aria-label="Artwork viewer">
+  <script type="application/json" data-lb-texts>${JSON.stringify(texts).replace(/</g, '\\u003c')}</script>
+  <div class="lb__info">
+    <div class="lb__bar">
+      <button type="button" class="lb__btn" data-lb-close aria-label="Close" data-sfx="close">×</button>
+      <span class="lb__count"><b data-lb-n>1</b> / ${total}</span>
+      <button type="button" class="lb__btn" data-lb-prev aria-label="Previous" data-sfx="prev">‹</button>
+      <button type="button" class="lb__btn" data-lb-next aria-label="Next" data-sfx="next">›</button>
+    </div>
+    <div class="lb__text" aria-live="polite">
+      <p class="label" data-lb-kind></p>
+      <h2 class="lb__title" data-lb-set></h2>
+      <p class="lb__cap" data-lb-cap></p>
+      <p class="lb__desc" data-lb-desc></p>
+      <a class="chip" data-lb-dl href="#" download>${icon('download')}<span>Download</span></a>
+    </div>
+    <p class="lb__keys">← → browse · esc close</p>
   </div>
-
-</section>`;
-  return shell({ title: 'Play · Rosly Tavarez', desc: play.intro, body, page: 'about', current: 'play', ogImage: '/assets/img/play/full/guppy-poster.jpg' });
+  <div class="lb__stage" data-lb-stage><img class="lb__img" alt="" data-lb-img></div>
+</dialog>`;
+  return shell({ title: 'Play · Rosly Tavarez', desc: play.intro, body, page: 'play', current: 'play', ogImage: '/assets/img/play/full/guppy-poster.jpg' });
 }
 
 function notFound() {
@@ -440,7 +558,7 @@ function notFound() {
 function relativize(rel, html) {
   const depth = rel.split('/').length - 1;
   const pre = depth ? '../'.repeat(depth) : './';
-  return html.replace(/(href|src|data-pages|data-dl-href|content)="\/(?!\/)([^"]*)"/g, (m, a, v) => {
+  return html.replace(/(href|src|data-pages|data-dl-href|data-full|data-src|content)="\/(?!\/)([^"]*)"/g, (m, a, v) => {
     if (a === 'content' && !v.startsWith('assets/')) return m;
     return `${a}="${v.split(',').map((u, i) => (i ? u.replace(/^\//, pre) : pre + u)).join(',')}"`;
   });
@@ -460,7 +578,13 @@ write('404.html', notFound());
 for (const p of projects) {
   // Hand-built case study pages live in source/pages/<slug>.html and are copied as-is.
   const custom = path.join(path.dirname(new URL(import.meta.url).pathname), 'pages', `${p.slug}.html`);
-  if (fs.existsSync(custom)) { const f = path.join(OUT, 'work', p.slug, 'index.html'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.copyFileSync(custom, f); }
+  if (fs.existsSync(custom)) {
+    const f = path.join(OUT, 'work', p.slug, 'index.html');
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    // Hand-built pages get the shared sound + visitor dock.
+    const html = fs.readFileSync(custom, 'utf8').replace('</body>', `<script defer src="../../assets/js/fx.js?v=${VERSION}"></script>\n</body>`);
+    fs.writeFileSync(f, html);
+  }
   else write(`work/${p.slug}/index.html`, caseStudy(p));
 }
 console.log('built', projects.length + 4, 'pages');
