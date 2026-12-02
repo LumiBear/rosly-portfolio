@@ -214,6 +214,7 @@ function shell({ title, desc, body, page, current, ogImage = '/assets/img/home/f
 <script defer src="/assets/js/site.js?v=${VERSION}"></script>
 </head>
 <body class="page-${page}">
+${page === 'home' ? '<div class="aura" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></div>' : ''}
 <a class="skip" href="#main">Skip to content</a>
 ${header(current)}
 <main id="main">
@@ -259,7 +260,6 @@ function visitHero() {
       </button>
     </li>`).join('');
   return `<section class="visit" id="visit" data-picker style="${tint('hero')}">
-  <span class="blobs visit__blobs" aria-hidden="true"><b></b><b></b><b></b></span>
   <div class="lanyard" data-lanyard>
     <div class="lanyard__rig" data-rig>
       <span class="lanyard__strap" aria-hidden="true"><span>${strapText}</span></span>

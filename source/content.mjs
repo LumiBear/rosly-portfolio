@@ -17,7 +17,7 @@ export const visit = {
     id: 'RT-2029',
     title: 'Design pass',
     status: 'Open to internships',
-    stats: [['4', 'case studies'], ['6', 'side projects'], ['4.0', 'GPA']],
+    stats: [['4', 'case studies'], ['6', 'side projects'], ['3.8', 'GPA']],
   },
   heading: 'Who’s visiting?',
   sub: 'Pick the pass that sounds like you. I’ll show you what matters most. Switch anytime.',
@@ -37,7 +37,7 @@ export const visit = {
     wins: [
       ['82', 'SUS score on my Canvas Focus Mode prototype'],
       ['75+', 'participant responses turned into requirements for L’Oréal Brandstorm'],
-      ['4.0', 'GPA, President’s List (Spring 2026)'],
+      ['3.8', 'GPA, plus President’s List (Spring 2026)'],
     ],
     start: 'canvas',
   },
@@ -496,7 +496,7 @@ export const about = {
   ],
   roles: ['Adobe Student Ambassador'],
   education: { school: 'University of North Texas', degree: 'BFA, UX Design · Advertising minor', when: 'Expected May 2029' },
-  honors: ['President’s List, 4.0 GPA (Spring 2026)', 'UNT Excellence Scholarship (2025)', 'Voertman-Ardoin Scholarship in Art (2026-27)'],
+  honors: ['President’s List (Spring 2026)', '3.8 GPA', 'UNT Excellence Scholarship (2025)', 'Voertman-Ardoin Scholarship in Art (2026-27)'],
   toolbox: ['Figma', 'Framer', 'Miro / FigJam', 'Adobe Illustrator', 'Photoshop', 'InDesign', 'Blender', 'HTML / CSS'],
   certifications: ['IBM Enterprise Design Thinking Practitioner (2026)', 'UX Research at Scale: Surveys, Analytics, Online Testing (2026)', 'Figma: Designing with Variables and Conditionals (2026)', 'Adobe Illustrator (2024)'],
 };

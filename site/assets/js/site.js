@@ -740,12 +740,22 @@
     stage.addEventListener('touchend', (e) => { if (sx == null) return; const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 40) go(d < 0 ? 1 : -1); sx = null; });
   }
 
+  /* ───────── home: the colour field drifts a little toward the cursor ───────── */
+  function aura() {
+    const a = document.querySelector('.aura');
+    if (!a || !fine || reduced) return;
+    window.addEventListener('pointermove', (e) => {
+      a.style.setProperty('--ax', `${(e.clientX / innerWidth - 0.5) * 60}px`);
+      a.style.setProperty('--ay', `${(e.clientY / innerHeight - 0.5) * 40}px`);
+    }, { passive: true });
+  }
+
   /* ───────── boot ───────── */
   const start = () => {
     if (!reduced) { intro(); reveals(); }
     root.classList.add('reveal-ready');
     timeline(); workPreview(); polaroid(); clock(); cursorGlass(); folders();
-    picker(); notes(); magnets(); playWall();
+    picker(); notes(); magnets(); playWall(); aura();
     ScrollTrigger.refresh();
   };
   if (document.fonts && document.fonts.ready) {
