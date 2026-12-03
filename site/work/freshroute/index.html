@@ -381,6 +381,14 @@ figcaption{font-size:13.5px;color:var(--mute);padding:14px 4px 0}
 .tabwrap{max-width:1040px}
 @media(max-width:700px){.tablet{border-radius:16px}}
 .live{top:6px!important;right:12px;padding:4px 9px;font-size:9.5px}
+.demo{align-items:stretch}
+.demo>figure{display:flex;flex-direction:column;height:100%;margin:0}
+.demo>figure .fig{flex:1;margin-top:0;min-height:0;position:relative}
+.demo>figure .fig img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover}
+.demo>figure figcaption{display:none}
+@media(max-width:1000px){.demo>figure .fig{aspect-ratio:1.78;flex:none}}
+.demo>figure .fig{background:#1d1e22;display:grid;place-items:center}
+.demo>figure .fig img{object-fit:contain}
 </style></head><body id="top">
 <header class="pf-head"><a class="pf-mark" href="../../">Rosly Tavarez</a><nav class="chapters" id="chapters" aria-label="Case study steps"></nav><nav class="pf-nav" aria-label="Primary"><a href="../../#work" aria-current="page">Work</a><a href="../../play/">Play</a><a href="../../about/">About</a><a href="../../files/RoslyTavarez_Resume.pdf">Résumé</a><a href="mailto:roslytav@gmail.com">Contact</a></nav></header>
 
@@ -571,6 +579,15 @@ figcaption{font-size:13.5px;color:var(--mute);padding:14px 4px 0}
   <div class="team rv"><div class="me">Rosly Tavarez<small>Project coordinator</small></div><div>Anaya Smith<small>Research</small></div><div>Stevie McLane<small>Design</small></div><div>Alyssa Cuarenta<small>Usability</small></div></div>
 </div></section>
 
+<style>.pf-more{max-width:1360px;margin:120px auto 0;padding:0 clamp(18px,4vw,56px);font-family:"Schibsted Grotesk","PJS",system-ui,sans-serif;--pfm-ink:#f4f2ee;--pfm-mute:rgba(255,255,255,.6);--pfm-card:rgba(255,255,255,.05);--pfm-line:rgba(255,255,255,.12)}
+.pf-more h2{font:400 clamp(26px,3vw,40px)/1.1 Unbounded,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em;color:var(--pfm-ink);margin:0 0 26px}
+.pfm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pfm-card{display:flex;flex-direction:column;text-decoration:none;color:var(--pfm-ink);background:var(--pfm-card);border:1px solid var(--pfm-line);border-radius:28px;overflow:hidden;position:relative;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.pfm-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.pfm-img{aspect-ratio:16/10;overflow:hidden;display:block;background:var(--pfm-line)}.pfm-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.pfm-card:hover .pfm-img img{transform:scale(1.04)}
+.pfm-tx{padding:20px 64px 22px 22px;display:block}.pfm-tx b{display:block;font-size:22px;letter-spacing:-.02em;font-weight:700}.pfm-tx small{display:block;margin-top:6px;font-size:14px;color:var(--pfm-mute);line-height:1.35}
+.pfm-go{position:absolute;right:20px;bottom:22px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--pfm-line);font-size:15px}
+@media(max-width:800px){.pfm-grid{grid-template-columns:1fr}.pf-more{margin-top:80px}}</style><section class="pf-more" aria-labelledby="pfm-h"><h2 id="pfm-h">More case studies</h2><div class="pfm-grid"><a class="pfm-card" href="../canvas/"><span class="pfm-img"><img src="../../assets/img/canvas/cover.webp" alt="" loading="lazy" width="1600" height="900"></span><span class="pfm-tx"><b>Canvas Focus Mode</b><small>Procrastination intervention for Canvas LMS</small></span><span class="pfm-go" aria-hidden="true">→</span></a><a class="pfm-card" href="../reverdi/"><span class="pfm-img"><img src="../../assets/img/reverdi/cover.webp" alt="" loading="lazy" width="1600" height="900"></span><span class="pfm-tx"><b>ReVerdi</b><small>L’Oréal Brandstorm 2026 · A regenerative fragrance for YSL Beauty</small></span><span class="pfm-go" aria-hidden="true">→</span></a><a class="pfm-card" href="../choretap/"><span class="pfm-img"><img src="../../assets/img/choretap/cover.webp" alt="" loading="lazy" width="1600" height="1000"></span><span class="pfm-tx"><b>ChoreTap</b><small>NFC shared chore system · in progress</small></span><span class="pfm-go" aria-hidden="true">→</span></a></div></section>
 <footer class="pf-foot"><div class="pf-card"><span class="pf-blobs" aria-hidden="true"><b></b><b></b><b></b></span><div class="pf-glass"><p>Big ideas, made useful.</p><a class="pf-mail" href="mailto:roslytav@gmail.com">roslytav@gmail.com</a></div></div><nav class="pf-fnav"><a href="../../">Home</a><a href="../../play/">Play</a><a href="../../about/">About me</a><a href="../../files/RoslyTavarez_Resume.pdf">Resume</a><a href="mailto:roslytav@gmail.com">Contact</a></nav><div class="pf-base"><span>© 2026 Rosly Tavarez</span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top ↑</a></div></footer><script>(function () {
   var q = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var STATIC = location.search.indexOf('static') > -1; if (STATIC) document.documentElement.classList.add('static');

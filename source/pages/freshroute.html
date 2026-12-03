@@ -381,6 +381,14 @@ figcaption{font-size:13.5px;color:var(--mute);padding:14px 4px 0}
 .tabwrap{max-width:1040px}
 @media(max-width:700px){.tablet{border-radius:16px}}
 .live{top:6px!important;right:12px;padding:4px 9px;font-size:9.5px}
+.demo{align-items:stretch}
+.demo>figure{display:flex;flex-direction:column;height:100%;margin:0}
+.demo>figure .fig{flex:1;margin-top:0;min-height:0;position:relative}
+.demo>figure .fig img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover}
+.demo>figure figcaption{display:none}
+@media(max-width:1000px){.demo>figure .fig{aspect-ratio:1.78;flex:none}}
+.demo>figure .fig{background:#1d1e22;display:grid;place-items:center}
+.demo>figure .fig img{object-fit:contain}
 </style></head><body id="top">
 <header class="pf-head"><a class="pf-mark" href="../../">Rosly Tavarez</a><nav class="chapters" id="chapters" aria-label="Case study steps"></nav><nav class="pf-nav" aria-label="Primary"><a href="../../#work" aria-current="page">Work</a><a href="../../play/">Play</a><a href="../../about/">About</a><a href="../../files/RoslyTavarez_Resume.pdf">Résumé</a><a href="mailto:roslytav@gmail.com">Contact</a></nav></header>
 

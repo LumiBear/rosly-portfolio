@@ -282,6 +282,28 @@ function home() {
   return shell({ title: 'Rosly Tavarez · UX Designer', desc: person.tagline, body, page: 'home', current: 'work' });
 }
 
+
+/* "More case studies" row injected into hand-built case study pages, above the footer */
+function withMore(html, p) {
+  if (html.includes('class="pf-more"') || !html.includes('<footer class="pf-foot"')) return html;
+  const tc = (html.match(/<meta name="theme-color" content="#([0-9a-fA-F]{6})"/) || [])[1] || 'ffffff';
+  const lum = [0, 2, 4].map((i) => parseInt(tc.slice(i, i + 2), 16)).reduce((a, b) => a + b, 0) / 3;
+  const dark = lum < 128;
+  const others = projects.filter((o) => o.slug !== p.slug);
+  const cards = others.map((o) => `<a class="pfm-card" href="../${o.slug}/"><span class="pfm-img"><img src="../../assets/img/${o.cover}.webp" alt="" loading="lazy" width="${meta[o.cover].w}" height="${meta[o.cover].h}"></span><span class="pfm-tx"><b>${o.title}</b><small>${o.kicker}</small></span><span class="pfm-go" aria-hidden="true">→</span></a>`).join('');
+  const css = `<style>.pf-more{max-width:1360px;margin:120px auto 0;padding:0 clamp(18px,4vw,56px);font-family:"Schibsted Grotesk","PJS",system-ui,sans-serif;--pfm-ink:${dark ? '#f4f2ee' : '#1d1d22'};--pfm-mute:${dark ? 'rgba(255,255,255,.6)' : 'rgba(20,20,30,.58)'};--pfm-card:${dark ? 'rgba(255,255,255,.05)' : 'rgba(255,255,255,.72)'};--pfm-line:${dark ? 'rgba(255,255,255,.12)' : 'rgba(20,20,40,.1)'}}
+.pf-more h2{font:400 clamp(26px,3vw,40px)/1.1 Unbounded,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em;color:var(--pfm-ink);margin:0 0 26px}
+.pfm-grid{display:grid;grid-template-columns:repeat(${others.length},1fr);gap:16px}
+.pfm-card{display:flex;flex-direction:column;text-decoration:none;color:var(--pfm-ink);background:var(--pfm-card);border:1px solid var(--pfm-line);border-radius:28px;overflow:hidden;position:relative;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.pfm-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(0,0,0,${dark ? '.8' : '.3'})}
+.pfm-img{aspect-ratio:16/10;overflow:hidden;display:block;background:var(--pfm-line)}.pfm-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.pfm-card:hover .pfm-img img{transform:scale(1.04)}
+.pfm-tx{padding:20px 64px 22px 22px;display:block}.pfm-tx b{display:block;font-size:22px;letter-spacing:-.02em;font-weight:700}.pfm-tx small{display:block;margin-top:6px;font-size:14px;color:var(--pfm-mute);line-height:1.35}
+.pfm-go{position:absolute;right:20px;bottom:22px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--pfm-line);font-size:15px}
+@media(max-width:800px){.pfm-grid{grid-template-columns:1fr}.pf-more{margin-top:80px}}</style>`;
+  const block = `${css}<section class="pf-more" aria-labelledby="pfm-h"><h2 id="pfm-h">More case studies</h2><div class="pfm-grid">${cards}</div></section>\n`;
+  return html.replace('<footer class="pf-foot"', block + '<footer class="pf-foot"');
+}
+
 /* ───────── case study ───────── */
 function caseStudy(p) {
   const idx = projects.indexOf(p);
@@ -460,7 +482,7 @@ write('404.html', notFound());
 for (const p of projects) {
   // Hand-built case study pages live in source/pages/<slug>.html and are copied as-is.
   const custom = path.join(path.dirname(new URL(import.meta.url).pathname), 'pages', `${p.slug}.html`);
-  if (fs.existsSync(custom)) { const f = path.join(OUT, 'work', p.slug, 'index.html'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.copyFileSync(custom, f); }
+  if (fs.existsSync(custom)) { const f = path.join(OUT, 'work', p.slug, 'index.html'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, withMore(fs.readFileSync(custom, 'utf8'), p)); }
   else write(`work/${p.slug}/index.html`, caseStudy(p));
 }
 console.log('built', projects.length + 4, 'pages');
