@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FreshRoute · Rosly Tavarez</title><meta name="description" content="Grocery stores have safe surplus food and food banks need it, but the handoff runs on guesswork. FreshRoute tells a food bank exactly when a donation truck will arrive, what is on it, and how long the cold items have been out of the fridge."><meta property="og:title" content="FreshRoute · Rosly Tavarez"><meta property="og:image" content="../../assets/img/freshroute/full/cover.jpg"><meta name="theme-color" content="#0a0b0e"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><style>@font-face{font-family:"PJS";src:url(../../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}@font-face{font-family:Unbounded;src:url(../../assets/fonts/unbounded-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Schibsted Grotesk";src:url(../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
-:root{--bg:#0a0b0e;--card:#14161b;--card2:#191c22;--line:rgba(255,255,255,.09);--ink:#f4f2ee;--ink2:#cfcac2;--mute:#9a9fa8;--em:#ff7a1a;--em2:#ffb36b;--lime:#ffd23f;--or:#7ddf64;--ease:cubic-bezier(.2,.7,.2,1)}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FreshRoute · Rosly Tavarez</title><meta name="description" content="FreshRoute: live delivery tracking, receiving and cold-chain proof for food pantries. A team UX case study by Rosly Tavarez."><meta property="og:title" content="FreshRoute · Rosly Tavarez"><meta property="og:description" content="FreshRoute: live delivery tracking, receiving and cold-chain proof for food pantries. A team UX case study by Rosly Tavarez."><meta property="og:image" content="../../assets/img/freshroute/full/cover.jpg"><meta name="theme-color" content="#0d0e11"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><style>@font-face{font-family:"PJS";src:url(../../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}@font-face{font-family:Unbounded;src:url(../../assets/fonts/unbounded-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Schibsted Grotesk";src:url(../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--bg:#0d0e11;--card:#14161b;--card2:#191c22;--line:rgba(255,255,255,.09);--ink:#f4f2ee;--ink2:#cfcac2;--mute:#9a9fa8;--em:#b4eb69;--em2:#d9f5a8;--lime:#eaff8f;--or:#ffb547;--bad:#ff8a73;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{background:var(--bg);color:var(--ink);font-family:"PJS","Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5}
@@ -10,7 +10,7 @@ h1,h2,h3{letter-spacing:-.045em;line-height:1.02;font-weight:800}
 .k b{background:linear-gradient(90deg,var(--em),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:10px}
 .cap small{display:block;font-size:12px;color:var(--mute);font-weight:600}.cap b{font-size:14px;font-weight:700}
 /* glow backdrop */
-body::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 45% at 85% -5%,rgba(255,122,26,.18),transparent 70%),radial-gradient(50% 40% at 0% 40%,rgba(255,210,63,.06),transparent 70%);pointer-events:none;z-index:0}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 45% at 85% -5%,rgba(180,235,105,.18),transparent 70%),radial-gradient(50% 40% at 0% 40%,rgba(234,255,143,.06),transparent 70%);pointer-events:none;z-index:0}
 section,footer{position:relative;z-index:1}
 /* header */
 .pf-head{position:fixed;left:20px;right:20px;top:14px;z-index:100;height:54px;display:flex;align-items:center;gap:20px;padding:0 6px 0 22px;border-radius:999px;background:rgba(16,18,23,.82);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 40px -26px #000;font-family:"Schibsted Grotesk","PJS",system-ui,sans-serif}
@@ -29,7 +29,7 @@ section,footer{position:relative;z-index:1}
 .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
 .static .rv{opacity:1;transform:none}
 /* hero */
-.hero{min-height:100vh;padding:120px 0 70px;overflow:hidden;background:radial-gradient(90% 70% at 50% 100%,rgba(120,50,8,.7),transparent 70%)}
+.hero{min-height:100vh;padding:120px 0 70px;overflow:hidden;background:radial-gradient(90% 70% at 50% 100%,rgba(60,95,25,.7),transparent 70%)}
 .hero .w{position:relative}
 .hmeta{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:24px;font-size:12px;font-weight:600;line-height:1.5;margin-bottom:44px}
 .hmeta span{display:block;color:var(--mute)}.hmeta b{font-weight:700}
@@ -37,7 +37,7 @@ section,footer{position:relative;z-index:1}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--em),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .sub{max-width:560px;font-size:19px;color:var(--ink2);margin-top:28px}
 .hframe{margin:64px auto 0;max-width:1000px;perspective:1600px}
-.dev{border-radius:20px;background:#20232a;border:1px solid rgba(255,255,255,.12);overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.04),0 0 140px -30px rgba(255,122,26,.35)}
+.dev{border-radius:20px;background:#20232a;border:1px solid rgba(255,255,255,.12);overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.04),0 0 140px -30px rgba(180,235,105,.35)}
 .dev .bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#171a20}
 .dev .bar i{width:10px;height:10px;border-radius:50%;background:#383c45}
 .dev .bar span{margin-left:14px;flex:1;max-width:340px;height:18px;border-radius:9px;background:#22262d;font-size:10.5px;color:var(--mute);display:grid;place-items:center}
@@ -47,7 +47,7 @@ section,footer{position:relative;z-index:1}
 /* statement */
 .state{padding:150px 0 90px}
 .state .big{font-size:clamp(34px,4.4vw,64px);line-height:1.06;letter-spacing:-.05em;font-weight:800;max-width:1000px;margin:26px 0 56px}
-.state .wd{color:#33433b;transition:color .15s}
+.state .wd{color:#3a3d36;transition:color .15s}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
 .state p{font-size:19px;color:var(--ink2);max-width:540px}.state p+p{margin-top:18px}
 .facts{border-top:1px solid var(--line)}
@@ -60,7 +60,7 @@ section,footer{position:relative;z-index:1}
 .sh p{font-size:19px;color:var(--ink2);max-width:640px;margin-top:22px}
 .prose{font-size:18px;color:var(--ink2);max-width:660px}.prose+.prose{margin-top:18px}
 /* panels */
-.panel{border-radius:36px;background:radial-gradient(120% 90% at 50% 0%,#5b2a0b 0%,#1c120c 45%,#0b0806 100%);border:1px solid rgba(255,255,255,.08);padding:48px;position:relative;overflow:hidden}
+.panel{border-radius:36px;background:radial-gradient(120% 90% at 50% 0%,#26351a 0%,#131711 45%,#0a0b09 100%);border:1px solid rgba(255,255,255,.08);padding:48px;position:relative;overflow:hidden}
 .bc{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:34px;position:relative}
 .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .stat{grid-column:span 6;display:flex;flex-direction:column;justify-content:space-between;min-height:260px}
@@ -83,35 +83,35 @@ figcaption{font-size:13.5px;color:var(--mute);padding:14px 4px 0}
 .fc.lab .fr{justify-content:space-between;padding:0 6px 0 4px;font-weight:700;font-size:14.5px;gap:8px}
 .fr i,.fleg i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--or);color:#0b1f06;padding:4px 9px;border-radius:99px;white-space:nowrap}
 .dot{display:inline-block;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6c7f76,#3d4d45)}
-.fc.me{background:linear-gradient(180deg,#8a3a0a,#33170a);border-color:rgba(155,232,192,.4);box-shadow:0 0 70px -20px rgba(255,122,26,.6)}
-.fc.me .fh{background:linear-gradient(90deg,var(--em),var(--lime));color:#2a1200;font-size:15px}
-.fc.me .dot{background:radial-gradient(circle at 35% 30%,#eaffd0,var(--lime));box-shadow:0 0 18px rgba(255,210,63,.6)}
-.fc.me .fr.close{background:rgba(255,210,63,.12);box-shadow:inset 0 0 0 2px var(--lime)}
+.fc.me{background:linear-gradient(180deg,#3b5718,#17220d);border-color:rgba(155,232,192,.4);box-shadow:0 0 70px -20px rgba(180,235,105,.6)}
+.fc.me .fh{background:linear-gradient(90deg,var(--em),var(--lime));color:#14210a;font-size:15px}
+.fc.me .dot{background:radial-gradient(circle at 35% 30%,#eaffd0,var(--lime));box-shadow:0 0 18px rgba(234,255,143,.6)}
+.fc.me .fr.close{background:rgba(234,255,143,.12);box-shadow:inset 0 0 0 2px var(--lime)}
 .fleg{display:flex;gap:26px;flex-wrap:wrap;align-items:center;margin-top:22px;font-size:13.5px;font-weight:700;color:var(--mute)}
 .fleg .dot{width:16px;height:16px;vertical-align:-3px;margin-right:6px}
 .fleg .fn{margin-left:auto;color:var(--ink);font-weight:600;font-size:15px}.fleg .fn strong{font-weight:800}
 /* personas */
 .pers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:30px;display:flex;flex-direction:column}
-.pav{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:800;color:#2a1200;box-shadow:0 14px 30px -10px rgba(255,122,26,.5)}
+.pav{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:800;color:#14210a;box-shadow:0 14px 30px -10px rgba(180,235,105,.5)}
 .pn{font-size:34px;font-weight:800;letter-spacing:-.05em;margin-top:18px;line-height:1}
 .pr{font-weight:800;font-size:14px;margin-top:6px;color:var(--em2)}
 .pc p{font-size:16px;line-height:1.5;margin-top:16px;color:var(--ink2);flex:1}
-.pwin{margin-top:22px;background:linear-gradient(160deg,rgba(255,122,26,.22),rgba(255,210,63,.1));border:1px solid rgba(155,232,192,.25);border-radius:22px;padding:18px 20px;font-weight:700;font-size:15px;line-height:1.35}
+.pwin{margin-top:22px;background:linear-gradient(160deg,rgba(180,235,105,.22),rgba(234,255,143,.1));border:1px solid rgba(155,232,192,.25);border-radius:22px;padding:18px 20px;font-weight:700;font-size:15px;line-height:1.35}
 .pwin span{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--em2);margin-bottom:6px;font-weight:800}
-.emp{margin-top:16px;border-radius:36px;padding:38px;background:radial-gradient(120% 100% at 50% 0%,#5b2a0b,#1c120c 55%,#0b0806)}
+.emp{margin-top:16px;border-radius:36px;padding:38px;background:radial-gradient(120% 100% at 50% 0%,#26351a,#131711 55%,#0a0b09)}
 .egrid{display:grid;grid-template-columns:1fr 200px 1fr;gap:14px;margin-top:20px}
 .eq{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.1);border-radius:26px;padding:24px 26px}
 .eq b{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--lime)}
 .eq ul{list-style:none;margin-top:12px}.eq li{font-size:15.5px;line-height:1.4;padding:8px 0;border-top:1px solid rgba(255,255,255,.08);color:#dfece5}
 .q1{grid-column:1;grid-row:1}.q2{grid-column:3;grid-row:1}.q3{grid-column:1;grid-row:2}.q4{grid-column:3;grid-row:2}
 .ecore{grid-column:2;grid-row:1/3;display:grid;place-items:center}
-.ec{width:190px;height:190px;border-radius:50%;background:linear-gradient(135deg,var(--em),var(--lime));display:grid;place-content:center;text-align:center;color:#2a1200;box-shadow:0 0 0 12px rgba(255,122,26,.14),0 0 0 26px rgba(255,210,63,.08)}
+.ec{width:190px;height:190px;border-radius:50%;background:linear-gradient(135deg,var(--em),var(--lime));display:grid;place-content:center;text-align:center;color:#14210a;box-shadow:0 0 0 12px rgba(180,235,105,.14),0 0 0 26px rgba(234,255,143,.08)}
 .ec span{font-size:30px;font-weight:800;letter-spacing:-.05em}.ec small{font-size:12px;font-weight:700}
 .egp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 .egp>div{border-radius:26px;padding:24px 28px;font-size:15.5px;line-height:1.45}.egp b{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
 .pain{background:rgba(255,122,69,.14);color:#ffd9c9}.pain b{color:var(--or)}
-.gain{background:rgba(255,210,63,.12);color:#eefbc4}.gain b{color:var(--lime)}
+.gain{background:rgba(234,255,143,.12);color:#eefbc4}.gain b{color:var(--lime)}
 /* ideation list */
 .rows{border-top:1px solid var(--line);margin-top:36px}
 .rows div{display:grid;grid-template-columns:70px 280px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
@@ -123,10 +123,10 @@ figcaption{font-size:13.5px;color:var(--mute);padding:14px 4px 0}
 .st h3{font-size:clamp(34px,3.6vw,52px);margin-top:14px}
 .st>p{font-size:17.5px;color:var(--ink2);margin-top:16px;max-width:460px}
 .st ol{list-style:none;margin-top:26px;max-width:480px}.st li{display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
-.st li i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--em),var(--lime));color:#2a1200;font-weight:800;font-size:12px;display:grid;place-items:center}
+.st li i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--em),var(--lime));color:#14210a;font-weight:800;font-size:12px;display:grid;place-items:center}
 .st li b{display:block;font-size:15.5px}.st li span{font-size:14.5px;color:var(--mute)}
 .stage{position:sticky;top:calc(50vh - 260px);height:520px}
-.stage .glow{position:absolute;inset:-60px;background:radial-gradient(closest-side,rgba(255,122,26,.35),transparent);filter:blur(30px)}
+.stage .glow{position:absolute;inset:-60px;background:radial-gradient(closest-side,rgba(180,235,105,.35),transparent);filter:blur(30px)}
 .stage .dev{position:absolute;inset:0;display:flex;flex-direction:column}
 .stage .scr{flex:1;overflow:hidden}
 .layer{position:absolute;inset:0;opacity:0;transition:opacity .55s var(--ease);display:grid;place-items:center;background:#fff}.layer.on{opacity:1}
@@ -144,29 +144,29 @@ figcaption{font-size:13.5px;color:var(--mute);padding:14px 4px 0}
 .pf-foot{max-width:1360px;margin:60px auto 0;padding:0 clamp(18px,4vw,56px) 26px;font-family:"Schibsted Grotesk","PJS",system-ui,sans-serif}
 .pf-card{position:relative;border-radius:34px;background:#14161b;overflow:hidden;padding:clamp(20px,3.5vw,44px);border:1px solid var(--line)}
 .pf-blobs{position:absolute;inset:-6%;overflow:hidden;pointer-events:none}.pf-blobs b{position:absolute;border-radius:50%;filter:blur(36px);opacity:.9}
-.pf-blobs b:nth-child(1){width:78%;aspect-ratio:1;left:40%;top:0;background:radial-gradient(circle,rgba(255,122,26,.6),transparent 70%)}
-.pf-blobs b:nth-child(2){width:50%;aspect-ratio:1;right:-4%;top:2%;background:radial-gradient(circle,rgba(255,210,63,.35),transparent 70%)}
-.pf-blobs b:nth-child(3){width:58%;aspect-ratio:1;left:10%;bottom:-20%;background:radial-gradient(circle,rgba(120,50,8,.8),transparent 68%)}
+.pf-blobs b:nth-child(1){width:78%;aspect-ratio:1;left:40%;top:0;background:radial-gradient(circle,rgba(180,235,105,.6),transparent 70%)}
+.pf-blobs b:nth-child(2){width:50%;aspect-ratio:1;right:-4%;top:2%;background:radial-gradient(circle,rgba(234,255,143,.35),transparent 70%)}
+.pf-blobs b:nth-child(3){width:58%;aspect-ratio:1;left:10%;bottom:-20%;background:radial-gradient(circle,rgba(60,95,25,.8),transparent 68%)}
 .pf-glass{position:relative;padding:clamp(22px,3vw,38px);border-radius:26px;display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px)}
 .pf-glass p{font:400 clamp(20px,2.4vw,32px)/1.15 Unbounded,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.025em;max-width:24ch}
-.pf-mail{font-size:clamp(16px,1.4vw,19px);text-decoration:none;color:#2a1200;padding:12px 20px;border-radius:999px;background:var(--em2);font-weight:600}
+.pf-mail{font-size:clamp(16px,1.4vw,19px);text-decoration:none;color:#14210a;padding:12px 20px;border-radius:999px;background:var(--em2);font-weight:600}
 .pf-fnav{display:flex;flex-wrap:wrap;gap:10px;padding:28px 0 30px}
 .pf-fnav a{font-size:15px;font-weight:500;text-decoration:none;padding:11px 22px;border-radius:999px;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);transition:background .3s,color .3s,transform .4s}
-.pf-fnav a:hover{background:var(--em2);color:#2a1200;transform:translateY(-2px)}
+.pf-fnav a:hover{background:var(--em2);color:#14210a;transform:translateY(-2px)}
 .pf-base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;font-size:13px;color:var(--mute)}.pf-base a{color:inherit;text-decoration:none}
 @media(max-width:1000px){.scrolly{grid-template-columns:1fr}.stage{position:relative;top:0;order:-1;height:auto;aspect-ratio:1.4;margin-bottom:44px}.pers,.two,.egrid,.egp{grid-template-columns:1fr}.ecore{grid-column:auto;grid-row:auto}.q1,.q2,.q3,.q4{grid-column:auto;grid-row:auto}.stat{grid-column:span 12}.rows div{grid-template-columns:40px 1fr}.rows p{grid-column:2}.fgrid{grid-template-columns:150px repeat(4,1fr);font-size:12px}.hmeta{grid-template-columns:1fr 1fr}}
 .marq .dev .scr{aspect-ratio:1.42;background:#fff;display:grid;place-items:center}.marq .dev .scr img{width:100%;height:100%;object-fit:contain}
 
-.pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,122,26,.18);color:var(--em2);border:1px solid rgba(255,179,107,.35);padding:5px 11px;border-radius:99px;margin-left:10px;vertical-align:2px}
+.pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(180,235,105,.18);color:var(--em2);border:1px solid rgba(217,245,168,.35);padding:5px 11px;border-radius:99px;margin-left:10px;vertical-align:2px}
 .pers.two2{grid-template-columns:repeat(2,1fr)}
 .dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
 .dir{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;font-weight:700;font-size:17px;line-height:1.25;min-height:130px;display:flex;flex-direction:column;justify-content:space-between}
 .dir span{font-size:12px;letter-spacing:.1em;color:var(--mute);font-weight:800}
-.dir.pick{background:linear-gradient(160deg,#8a3a0a,#33170a);border-color:rgba(255,179,107,.5);box-shadow:0 0 60px -18px rgba(255,122,26,.6)}.dir.pick span{color:var(--lime)}
+.dir.pick{background:linear-gradient(160deg,#3b5718,#17220d);border-color:rgba(217,245,168,.5);box-shadow:0 0 60px -18px rgba(180,235,105,.6)}.dir.pick span{color:var(--lime)}
 .cols3{display:grid;gap:14px;margin-top:20px}
 .cols3 .bc{padding:28px}.cols3 h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--em2);margin-bottom:14px}
 .cols3 li{list-style:none;font-size:15.5px;color:var(--ink2);padding:10px 0;border-top:1px solid var(--line);line-height:1.4}
-.cols3 .bc.pick{background:linear-gradient(160deg,rgba(255,122,26,.2),rgba(255,210,63,.07));border-color:rgba(255,179,107,.4)}
+.cols3 .bc.pick{background:linear-gradient(160deg,rgba(180,235,105,.2),rgba(234,255,143,.07));border-color:rgba(217,245,168,.4)}
 .heard{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}.heard .bc{padding:26px}.heard b{display:block;font-size:19px;letter-spacing:-.03em;margin-bottom:8px}.heard p{color:var(--ink2);font-size:15.5px}
 .src{font-size:13px;color:var(--mute);margin-top:18px}.src a{color:var(--em2)}
 .figpair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.figpair .fig{margin-top:16px}
@@ -211,91 +211,358 @@ figcaption{font-size:13.5px;color:var(--mute);padding:14px 4px 0}
 .pf-fnav a{padding:10px 16px;font-size:14px}
 .quote{font-size:clamp(20px,5.8vw,26px)}
 }
-</style></head><body>
+/* ===== v2 additions ===== */
+.hero2{position:relative;min-height:100vh;padding:110px 0 60px;overflow:hidden;background:radial-gradient(70% 60% at 50% 62%,rgba(120,170,50,.28),transparent 70%),var(--bg)}
+.hero2 .ghost{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) translateY(var(--y,0));font:800 clamp(120px,20vw,330px)/1 "PJS",sans-serif;letter-spacing:-.07em;color:rgba(255,255,255,.035);white-space:nowrap;pointer-events:none}
+.hero2 h1{text-align:center;font-size:clamp(44px,6.4vw,92px);letter-spacing:-.06em;line-height:.95;margin:0 auto;max-width:1000px}
+.hero2 h1 em{font-style:normal;background:linear-gradient(90deg,var(--em),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero2 .sub{text-align:center;max-width:620px;margin:22px auto 0;font-size:19px;color:var(--ink2)}
+.tabwrap{position:relative;max-width:900px;margin:52px auto 0}
+.tablet{position:relative;border-radius:34px;padding:16px;background:linear-gradient(160deg,#2b2f36,#121418);border:1px solid rgba(255,255,255,.14);box-shadow:0 70px 120px -40px rgba(0,0,0,.9),0 0 160px -30px rgba(180,235,105,.35),inset 0 1px 0 rgba(255,255,255,.12);transform:translateY(var(--y,0))}
+.tablet .tscreen{border-radius:20px;overflow:hidden;aspect-ratio:var(--ar,1.43);background:#1b1c20;position:relative}
+.tablet video,.tablet .tscreen>img{width:100%;height:100%;object-fit:cover;display:block}
+.tablet::after{content:"";position:absolute;top:50%;right:6px;width:4px;height:4px;border-radius:50%;background:#3a3e46;transform:translateY(-50%)}
+.vctl{position:absolute;right:16px;bottom:16px;z-index:3;display:flex;gap:8px}
+.vctl button{font:700 12px/1 "PJS",sans-serif;color:var(--ink);background:rgba(10,11,14,.72);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:9px 13px;border-radius:99px;cursor:pointer}
+.vctl button:hover{background:rgba(180,235,105,.25)}
+.toast2{position:absolute;z-index:4;background:rgba(22,24,28,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:14px 18px;font-weight:700;font-size:14.5px;line-height:1.3;max-width:250px;box-shadow:0 30px 60px -24px rgba(0,0,0,.8)}
+.toast2 small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--em);font-weight:800;margin-bottom:5px}
+.toast2.warn small{color:var(--or)}
+.t1{left:-130px;top:18%;transform:rotate(-3deg) translateY(var(--y,0))}.t2{right:-140px;bottom:16%;transform:rotate(2.5deg) translateY(var(--y,0))}
+.hmeta2{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;font-size:12px;font-weight:600;line-height:1.5;max-width:1100px;margin:64px auto 0;padding-top:26px;border-top:1px solid var(--line)}
+.hmeta2 span{display:block;color:var(--mute)}.hmeta2 b{font-weight:700}
+.goals{display:grid;gap:14px}
+.goal{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:22px 24px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.goal i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--em),var(--lime));color:#14210a}
+.goal b{display:block;font-size:17px}.goal p{font-size:15px;color:var(--mute);margin-top:4px;max-width:none}
+.rdu{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+.rdu .bc{padding:30px}
+.rdu .L{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:24px;border:2px solid var(--em);color:var(--em)}
+.rdu .bc.pick .L{background:var(--em);color:#14210a}
+.rdu h3{font-size:24px;margin-top:18px}.rdu ul{list-style:none;margin-top:12px}.rdu li{font-size:15px;color:var(--ink2);padding:9px 0;border-top:1px solid var(--line);line-height:1.4}
+.meth{border-top:1px solid var(--line);margin-top:30px}
+.meth div{display:grid;grid-template-columns:300px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.meth b{font-size:18px}.meth span{color:var(--ink2);font-size:16px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.rules .bc{padding:26px}.rules .n{font-size:40px;font-weight:800;letter-spacing:-.05em;color:var(--em)}.rules p{color:var(--ink2);font-size:15.5px;margin-top:8px}
+.stk{position:relative;display:grid;grid-template-columns:1fr 1.1fr 1fr;grid-template-rows:auto auto auto;gap:18px 26px;margin-top:26px;align-items:center}
+.node{border-radius:22px;padding:18px 20px;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:16px}
+.node small{display:block;font-weight:600;font-size:13px;color:var(--mute);margin-top:4px}
+.node.core{background:linear-gradient(160deg,#3b5718,#17220d);border-color:rgba(217,245,168,.5);box-shadow:0 0 60px -16px rgba(180,235,105,.55);text-align:center;font-size:20px;padding:28px}
+.node.core small{color:var(--em2)}
+.node.anti{border-color:rgba(255,138,115,.45);background:rgba(255,138,115,.08)}.node.anti small{color:var(--bad)}
+.stknotes{list-style:none;margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stknotes li{font-size:15.5px;color:var(--ink2);padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.pc .drv{list-style:none;margin-top:16px}.pc .drv li{font-size:15px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink2)}.pc .drv li b{color:var(--ink)}
+.pc .pq{font-size:18px;font-weight:700;letter-spacing:-.02em;margin-top:16px;color:var(--ink);line-height:1.35}
+.pc.anti .pav{background:linear-gradient(135deg,#ff8a73,#ffb547)!important}.pc.anti .pr{color:var(--bad)}
+.words{margin-top:26px;border-top:1px solid var(--line)}
+.words>div{display:grid;grid-template-columns:50px 1fr 300px;gap:24px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+.words i{font-style:normal;font-weight:800;color:var(--em);font-size:15px;padding-top:4px}
+.words q{font-size:clamp(19px,1.8vw,24px);font-weight:700;letter-spacing:-.02em;line-height:1.3;quotes:"“" "”"}
+.words .ww{font-size:14.5px;color:var(--mute);padding:12px 16px;border-radius:16px;background:rgba(180,235,105,.07);border:1px solid rgba(180,235,105,.2)}
+.words .ww b{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--em);margin-bottom:4px}
+.jm{margin-top:20px}.jm svg{width:100%;height:auto;display:block}
+.jsteps{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.jsteps div{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px;font-weight:800;font-size:14.5px;min-height:62px}
+.jpain{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.jpain p{font-size:14px;color:var(--ink2);padding:0 4px}
+.jlow{margin-top:24px;padding:20px 24px;border-radius:20px;background:rgba(255,138,115,.08);border:1px solid rgba(255,138,115,.3);font-size:17px}.jlow b{color:var(--bad)}
+.cvp{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.cvp .bc{padding:28px}.cvp h4{font-size:30px;letter-spacing:-.04em;background:linear-gradient(90deg,var(--em),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}.cvp p{color:var(--ink2);font-size:16px;margin-top:10px}
+.votes{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.votes span{padding:10px 16px;border-radius:99px;background:rgba(180,235,105,.1);border:1px solid rgba(180,235,105,.3);font-weight:700;font-size:14px}
+.votes span.cut{background:rgba(255,138,115,.08);border-color:rgba(255,138,115,.35);color:#ffc6b8;text-decoration:line-through}
+.stage.ipad .dev .scr,.stage.ipad .layer{background:#1b1c20}
+.stage.ipad .layer img{background:#1b1c20}
+.layer .wf{position:absolute;left:14px;bottom:14px;width:34%;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,.7);box-shadow:0 20px 40px -10px rgba(0,0,0,.8);background:#fff}
+.layer .wf img{width:100%;height:auto;display:block}
+.layer .wf span{position:absolute;top:6px;left:6px;font:800 9.5px/1 "PJS",sans-serif;letter-spacing:.1em;background:#111;color:#fff;padding:4px 7px;border-radius:99px}
+.flowtag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-left:8px}
+.scen{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start;margin-top:10px}
+.tl{list-style:none;position:relative}.tl li{position:relative;padding:0 0 26px 42px;font-size:16.5px;color:var(--ink2)}
+.tl li::before{content:"";position:absolute;left:11px;top:8px;bottom:-8px;width:2px;background:var(--line)}.tl li:last-child::before{display:none}
+.tl li i{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--card2);border:2px solid var(--em);font-style:normal;font-size:11px;font-weight:800;display:grid;place-items:center;color:var(--em)}
+.tl li b{display:block;color:var(--ink);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.demo{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:16px}
+.demo .bc ul{list-style:none;margin-top:14px}.demo .bc li{padding:10px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--ink2)}
+.btnl{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:12px 18px;border-radius:99px;background:var(--em);color:#14210a;font-weight:800;font-size:14.5px;text-decoration:none}
+.score{display:grid;grid-template-columns:1fr 300px;gap:16px;margin-top:10px}
+.stbl{border-radius:26px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.stbl .r{display:grid;grid-template-columns:44px 1.1fr 70px 1.3fr;align-items:center;border-top:1px solid rgba(255,255,255,.06);font-size:15px}
+.stbl .r>*{padding:13px 14px}.stbl .r.h{border-top:0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--mute);background:rgba(255,255,255,.04)}
+.stbl .r span:first-child{color:var(--mute)}.stbl .r b{font-weight:700}.stbl .r em{font-style:normal;color:var(--ink2)}
+.sev{display:grid;place-items:center;font-weight:800;color:#121212;height:100%}
+.sev[data-s="1"]{background:#8e949e}.sev[data-s="2"]{background:var(--or)}.sev[data-s="3"]{background:var(--bad)}
+.sevk .bc{padding:28px;height:100%}.sevk .row{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:700}
+.sevk .row i{font-style:normal;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#121212}
+.sevk p{margin-top:22px;font-size:17px;font-weight:700;line-height:1.35}.sevk small{display:block;margin-top:14px;color:var(--mute);font-size:14px}
+.find{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+.find .bc{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.find .bc img{width:100%;aspect-ratio:1.58;object-fit:cover;object-position:top left;border-bottom:1px solid var(--line)}
+.find .tx{padding:22px 24px}.find h3{font-size:20px;margin-top:10px;line-height:1.2}.find p{font-size:15px;color:var(--ink2);margin-top:8px}
+.find .fx{margin-top:12px;font-size:14.5px;padding:10px 14px;border-radius:14px;background:rgba(180,235,105,.08);color:#e3f6c6}.find .fx b{color:var(--em)}
+.sv{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.sv i{font-style:normal;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;color:#121212;font-size:12px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.ba .bc{padding:26px}.ba h3{font-size:22px}.ba p{font-size:15px;color:var(--ink2);margin-top:8px}
+.bapair{display:grid;grid-template-columns:1fr 26px 1fr;align-items:center;gap:8px;margin-top:18px}
+.bapair figure{position:relative}.bapair img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.bapair figure span{position:absolute;top:8px;left:8px;font:800 9.5px/1 "PJS",sans-serif;letter-spacing:.1em;padding:4px 7px;border-radius:99px;background:#111;color:#fff}
+.bapair figure.af span{background:var(--em);color:#14210a}
+.bapair>b{text-align:center;color:var(--em);font-size:20px}
+.honest{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.honest .bc{padding:28px}.honest h3{font-size:22px}.honest p{color:var(--ink2);font-size:15.5px;margin-top:10px}.honest ul{list-style:none;margin-top:12px}.honest li{padding:8px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.nx{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+.nx .bc{padding:30px}.nx .n{font-size:44px;font-weight:800;letter-spacing:-.05em;color:var(--em)}.nx h3{font-size:24px;margin-top:6px}.nx p{color:var(--ink2);font-size:15.5px;margin-top:8px}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.team div{padding:18px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line);font-weight:800}
+.team div small{display:block;font-weight:600;color:var(--mute);font-size:13px;margin-top:3px}
+.team div.me{border-color:rgba(180,235,105,.5);background:linear-gradient(160deg,rgba(180,235,105,.16),rgba(180,235,105,.03))}
+.fig.dk{background:#1b1c20}
+@media(max-width:1100px){.t1{left:-20px;top:-30px}.t2{right:-20px;bottom:-34px}}
+@media(max-width:1000px){.rdu,.rules,.cvp,.find,.ba,.nx,.honest,.demo,.score,.scen,.stknotes{grid-template-columns:1fr}.team{grid-template-columns:1fr 1fr}.words>div{grid-template-columns:40px 1fr}.words .ww{grid-column:2}.meth div{grid-template-columns:1fr;gap:6px}.hmeta2{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:700px){
+.hero2{min-height:0;padding:88px 0 40px}.hero2 h1{font-size:clamp(36px,10.6vw,52px)}.hero2 .sub{font-size:16.5px}
+.tabwrap{margin-top:34px}.tablet{padding:8px;border-radius:20px}.tablet .tscreen{border-radius:13px}
+.toast2{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;max-width:none;margin-top:12px;font-size:14px}
+.hmeta2{grid-template-columns:1fr 1fr!important;gap:14px 16px;margin-top:34px}
+.rdu,.rules,.cvp,.find,.ba,.nx,.honest,.demo,.score,.scen,.stknotes{grid-template-columns:1fr!important}
+.stk{grid-template-columns:1fr!important}.stk>*{grid-column:auto!important;grid-row:auto!important}
+.jsteps,.jpain{display:none}.jm .jmob{display:block!important}
+.team{grid-template-columns:1fr 1fr!important}
+.stbl .r{grid-template-columns:30px 1fr 44px;font-size:13.5px}.stbl .r em{grid-column:2/4;padding-top:0}.stbl .r>*{padding:10px}
+.bapair{grid-template-columns:1fr;}.bapair>b{transform:rotate(90deg)}
+.words q{font-size:18px}
+.vctl{right:10px;bottom:10px}.vctl button{padding:7px 10px;font-size:11px}
+}
+.jmob{display:none;list-style:none}.jmob li{display:grid;grid-template-columns:14px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2)}.jmob li i{width:12px;height:12px;border-radius:50%;margin-top:5px}.jmob li b{color:var(--ink);display:block}
+.fig img,.bapair img{height:auto}.find .bc img{height:auto}
+/* prototype motion */
+.stage.ipad .layer{opacity:0;transform:translateX(26px) scale(.985);transition:opacity .6s var(--ease),transform .8s var(--ease)}
+.stage.ipad .layer.on{opacity:1;transform:none}
+.stage.ipad .layer>img{transform-origin:70% 40%}
+.stage.ipad .layer.on>img{animation:kb 9s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07) translate(-1.2%,-1%)}}
+.stage.ipad .layer .wf{opacity:0;transform:translate(-14px,24px) rotate(-3deg);transition:opacity .5s .35s,transform .7s .35s var(--ease)}
+.stage.ipad .layer.on .wf{opacity:1;transform:rotate(-2deg)}
+.stage.ipad .scr::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 40%,rgba(180,235,105,.14) 50%,transparent 60%);background-size:250% 100%;background-position:120% 0;z-index:3}
+.stage.ipad.flash .scr::after{animation:sweep 1s var(--ease)}
+@keyframes sweep{from{background-position:120% 0}to{background-position:-30% 0}}
+.live{position:absolute;top:44px;right:12px;z-index:4;display:flex;align-items:center;gap:7px;font:800 10.5px/1 "PJS",sans-serif;letter-spacing:.1em;padding:6px 10px;border-radius:99px;background:rgba(10,11,14,.75);color:var(--em);border:1px solid rgba(180,235,105,.35)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--em);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(180,235,105,.7)}70%{box-shadow:0 0 0 9px rgba(180,235,105,0)}100%{box-shadow:0 0 0 0 rgba(180,235,105,0)}}
+.sbar{position:absolute;left:0;right:0;bottom:-14px;display:flex;gap:5px}
+.sbar b{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.sbar b::after{content:"";display:block;height:100%;background:var(--em);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.sbar b.done::after{transform:scaleX(1)}
+.st li{opacity:.35;transform:translateX(-8px);transition:opacity .5s,transform .5s var(--ease)}
+.st.on li{opacity:1;transform:none}.st.on li:nth-child(2){transition-delay:.15s}.st.on li:nth-child(3){transition-delay:.3s}
+.st.on li i{animation:pop .5s var(--ease) both}.st.on li:nth-child(2) i{animation-delay:.15s}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+.demo .fig img,.scen .fig img{animation:float 7s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(0) scale(1.01)}to{transform:translateY(-8px) scale(1.03)}}
+.find .bc img{transition:object-position 3s var(--ease),transform .8s var(--ease)}.find .bc:hover img{object-position:bottom right;transform:scale(1.04)}
+.find .bc,.ba .bc,.nx .bc{transition:transform .5s var(--ease),border-color .4s}.find .bc:hover,.ba .bc:hover,.nx .bc:hover{transform:translateY(-6px);border-color:rgba(180,235,105,.4)}
+.bapair .af img{animation:glowin 2.8s ease-in-out infinite alternate}@keyframes glowin{from{box-shadow:0 0 0 0 rgba(180,235,105,0)}to{box-shadow:0 0 0 3px rgba(180,235,105,.5),0 0 30px -4px rgba(180,235,105,.5)}}
+.stbl .r{transition:background .3s}.stbl .r:not(.h):hover{background:rgba(180,235,105,.06)}
+.stbl.in .sev{animation:sevin .6s var(--ease) both}
+
+@keyframes sevin{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.tl.in li{animation:tlin .6s var(--ease) both}.tl.in li:nth-child(2){animation-delay:.12s}.tl.in li:nth-child(3){animation-delay:.24s}.tl.in li:nth-child(4){animation-delay:.36s}.tl.in li:nth-child(5){animation-delay:.48s}
+@keyframes tlin{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:700px){.live{top:38px;right:8px}.sbar{bottom:-10px}}
+
+.stbl.in .r:nth-child(2) .sev{animation-delay:0.00s}.stbl.in .r:nth-child(3) .sev{animation-delay:0.07s}.stbl.in .r:nth-child(4) .sev{animation-delay:0.14s}.stbl.in .r:nth-child(5) .sev{animation-delay:0.21s}.stbl.in .r:nth-child(6) .sev{animation-delay:0.28s}.stbl.in .r:nth-child(7) .sev{animation-delay:0.35s}.stbl.in .r:nth-child(8) .sev{animation-delay:0.42s}.stbl.in .r:nth-child(9) .sev{animation-delay:0.49s}.stbl.in .r:nth-child(10) .sev{animation-delay:0.56s}.stbl.in .r:nth-child(11) .sev{animation-delay:0.63s}
+.stage.ipad .ctr{bottom:-46px}
+</style></head><body id="top">
 <header class="pf-head"><a class="pf-mark" href="../../">Rosly Tavarez</a><nav class="chapters" id="chapters" aria-label="Case study steps"></nav><nav class="pf-nav" aria-label="Primary"><a href="../../#work" aria-current="page">Work</a><a href="../../play/">Play</a><a href="../../about/">About</a><a href="../../files/RoslyTavarez_Resume.pdf">Résumé</a><a href="mailto:roslytav@gmail.com">Contact</a></nav></header>
 
-<section class="hero" data-label="Overview"><div class="w">
-  <div class="hmeta"><div><span>Project</span><b>FreshRoute, surplus food handoff<span class="pill">In progress</span></b></div><div><span>Role</span><b>UX researcher · team of four</b></div><div><span>Team</span><b>Maroon Moose</b></div><div><span>Timeline</span><b>Fall 2026 · ongoing</b></div><div><span>Tools</span><b>Google Forms & Sheets, interview guides, whiteboard workshops, paper prototypes</b></div></div>
-  <h1 class="rv">Good food, <em>bad timing.</em></h1>
-  <p class="sub rv">Grocery stores have safe surplus food and food banks need it, but the handoff runs on guesswork. FreshRoute tells a food bank exactly when a donation truck will arrive, what is on it, and how long the cold items have been out of the fridge.</p>
-  <div class="hframe rv"><div class="dev"><div class="bar"><i></i><i></i><i></i><span>freshroute.app / incoming</span></div><div class="scr"><img src="../../assets/img/freshroute/manager-incoming.webp" alt="FreshRoute food bank view"></div></div></div>
+<section class="hero2" data-label="Overview"><div class="ghost" data-px=".05">FreshRoute</div><div class="w" style="position:relative">
+  <h1 class="rv">Know when the <em>food gets here.</em></h1>
+  <p class="sub rv" style="--d:.1s">Live delivery tracking, receiving and cold-chain proof for food pantries. A working iPad web app, designed and reviewed by a team of four.</p>
+  <div class="tabwrap rv" style="--d:.2s">
+    <div class="tablet" data-px="-.03"><div class="tscreen" style="--ar:1.43">
+      <video id="hv" autoplay muted loop playsinline preload="auto" poster="../../assets/video/freshroute-walkthrough-poster.jpg" aria-label="FreshRoute walkthrough on iPad"></video>
+      <!--<div class="vctl"><button type="button" id="vplay" aria-label="Pause video">Pause</button><button type="button" id="vsnd" aria-label="Turn sound on">Sound on</button></div>-->
+    </div></div>
+    <div class="toast2 t1" data-px=".09"><small>Heads-up · 15 min out</small>Bring the pallet blanket for the cold lines.</div>
+    <div class="toast2 warn t2" data-px=".14"><small>Receiving · line 6</small>1 case of apples crushed. Credit request started.</div>
+  </div>
+  <div class="hmeta2 rv"><div><span>Project</span><b>FreshRoute, food redistribution</b></div><div><span>My role</span><b>Project coordinator, team of four</b></div><div><span>Team</span><b>Maroon Moose</b></div><div><span>Timeline</span><b>Fall 2026</b></div><div><span>Shipped</span><b>Working iPad web app</b></div></div>
 </div></section>
 
 <section class="state" data-label="Overview"><div class="w">
   <div class="k rv"><b>01</b>Overview</div>
-  <h2 class="big wdwrap">Grocery stores throw out food that is still safe to eat, and food banks spend their days chasing it. The gap between them is coordination: who is coming, when, with what, and whether the yogurt has been sitting in a warm van for an hour.</h2>
-  <div class="two"><div><p class="rv" style="font-size:20px;color:var(--ink);max-width:560px">This semester-long team project started with a broad question about food waste and narrowed, through research, to one moment: the handoff between a store, a driver, and the food bank waiting on the other end.</p></div>
-  <div class="panel rv"><div class="k">Where this stands</div><p style="margin-top:12px;color:var(--ink2)">We have finished research, ideation, and the first round of wireframes. Usability testing comes next, and this page will grow with it.</p></div></div>
+  <h2 class="big wdwrap">One in five Texans faced hunger in 2026, the highest rate in the country. The food exists. It gets lost between a warehouse and a pantry door, where nobody can see the truck, the cold lines or what arrived.</h2>
+  <div class="two">
+    <div><p class="rv" style="font-size:20px;color:var(--ink);max-width:560px">FreshRoute gives a pantry coordinator a live arrival time for every delivery, a line-by-line check-in at the door, and a record of how long cold food was out of the fridge. It sits on top of the process pantries already follow: the food bank portal, the delivery window and the receiving steps all stay.</p>
+    <p class="src rv">6.06 million Texans, a 19.4% food insecurity rate. In Dallas-Fort Worth, 1 in 4 children are food insecure. Tarrant Area Food Bank and North Texas Food Bank, July 2026 (Feeding America, Map the Meal Gap).</p></div>
+    <div class="goals">
+      <div class="goal rv"><i>1</i><div><b>Find where time, food and trust get lost</b><p>Follow food from a parent food bank and local stores into a pantry.</p></div></div>
+      <div class="goal rv" style="--d:0.07s"><i>2</i><div><b>Fit the existing workflow</b><p>No new process to learn. FreshRoute makes the current one visible.</p></div></div>
+      <div class="goal rv" style="--d:0.14s"><i>✓</i><div><b>Where it stands</b><p>Research, design and an expert heuristic review are done. User testing with pantry staff is next.</p></div></div>
+    </div>
+  </div>
 </div></section>
 
 <section data-label="Overview"><div class="w">
-  <div class="sh"><div class="k rv"><b>02</b>Scoping</div><h2 class="rv">Six directions, <em>one decision.</em></h2><p class="rv">Food waste touches everyone from shoppers to warehouse staff, so we mapped six possible directions before committing to one: connecting businesses with food banks, food bank inventory, the wider donation ecosystem, helping people find food, discounted surplus for consumers, and preventing waste at home.</p></div>
-  <div class="dirs"><div class="dir rv pick" style="--d:0s"><span>01 · CHOSEN</span>Connecting businesses with food banks</div><div class="dir rv " style="--d:0.06s"><span>02</span>Food bank inventory</div><div class="dir rv " style="--d:0.12s"><span>03</span>The wider donation ecosystem</div><div class="dir rv " style="--d:0.18s"><span>04</span>Helping people find food</div><div class="dir rv " style="--d:0.24s"><span>05</span>Discounted surplus for consumers</div><div class="dir rv " style="--d:0.3s"><span>06</span>Preventing waste at home</div></div>
-  <div style="margin-top:40px"><p class="prose rv">We chose to focus on the link between grocery stores and food banks. It is where the most safe food is lost, and the people on both sides told us the process depends on phone calls and memory.</p></div>
+  <div class="sh"><div class="k rv"><b>02</b>Approach</div><h2 class="rv">Research, design, <em>then test.</em></h2><p class="rv">We set the metrics before the methods: weekly visits, pounds ordered, delivery windows and time out of the fridge.</p></div>
+  <div class="rdu">
+    <div class="bc rv"><div class="L">R</div><h3>Research</h3><ul><li>Interview and contextual inquiry</li><li>Competitive feature analysis</li><li>Heuristic audit of Careit</li><li>Desk research on food bank rules</li></ul></div>
+    <div class="bc rv" style="--d:0.07s"><div class="L">D</div><h3>Design</h3><ul><li>Need statements and big ideas</li><li>Design studio and prioritization</li><li>Wireframes to a working iPad prototype</li></ul></div>
+    <div class="bc rv" style="--d:0.14s"><div class="L">U</div><h3>Usability</h3><ul><li>Heuristic evaluation (Nielsen’s 10) of the live prototype</li><li>Fixes in the same review cycle</li><li>User testing with pantry staff, planned next</li></ul></div>
+  </div>
 </div></section>
 
 <section data-label="Research"><div class="w">
-  <div class="sh"><div class="k rv"><b>03</b>Competitive audit</div><h2 class="rv">Lots of apps for shoppers. <em>Almost nothing for the people moving the food.</em></h2><p class="rv">In 2024, the U.S. produced far more surplus food than it gave away, while millions of people went without enough to eat.</p></div>
-  <div class="bento"><div class="bc stat rv" style="--d:0s;--v:0.29"><div class="n">70M tons</div><div><p>of surplus food in the U.S. in 2024, about 29% of the food supply</p><div class="meter"><u></u></div></div></div><div class="bc stat rv" style="--d:0.08s;--v:0.02"><div class="n"><2%</div><div><p>of that surplus was donated</p><div class="meter"><u></u></div></div></div><div class="bc stat rv" style="--d:0.16s;--v:0.6"><div class="n">$26.9B</div><div><p>of surplus food from grocery retail alone</p></div></div><div class="bc stat rv" style="--d:0.24s;--v:0.15"><div class="n">48M</div><div><p>people faced food insecurity in 2024</p></div></div></div>
-  <p class="src rv">Sources: <a href="https://refed.org/uploads/2026-food-waste-report-design-final-1.pdf" target="_blank" rel="noopener">ReFED U.S. Food Waste Report 2026</a> and <a href="https://refed.org/uploads/by-sector-retail-1.pdf" target="_blank" rel="noopener">ReFED retail fact sheet</a> (2024 data); USDA figures via <a href="https://www.feedingamerica.org/about-us/press-room/Map-the-Meal-Gap-2026" target="_blank" rel="noopener">Feeding America, Map the Meal Gap 2026</a>.</p>
-  <div style="margin-top:40px"><p class="prose rv">So where are the tools that move that food? Each of us audited one product feature by feature against a shared list of capabilities. I took <b>Too Good To Go</b>, the surplus-food marketplace. My teammates covered HelloFresh, Plentiful, and Misfits Market.</p></div>
-  <div class="panel rv" style="margin-top:50px"><div class="k">Feature analysis · four products, one shared capability list</div><h3 style="font-size:clamp(26px,2.8vw,40px);margin-top:12px;max-width:760px">Where today’s apps stop, and where FreshRoute starts.</h3><div class="fgrid"><div class="fc lab"><div class="fh"></div><div class="fr">Browsing, filters and allergen info for the receiver</div><div class="fr">Management tools for the business giving food</div><div class="fr">Tells the receiving side when food is on its way<i>Gap</i></div><div class="fr">Tracks time out of refrigeration<i>Gap</i></div></div><div class="fc "><div class="fh">Too Good To Go</div><div class="fr "><b class="dot"></b></div><div class="fr "><b class="dot"></b></div><div class="fr "></div><div class="fr "></div></div><div class="fc "><div class="fh">HelloFresh</div><div class="fr "><b class="dot"></b></div><div class="fr "></div><div class="fr "></div><div class="fr "></div></div><div class="fc "><div class="fh">Plentiful</div><div class="fr "><b class="dot"></b></div><div class="fr "></div><div class="fr "></div><div class="fr "></div></div><div class="fc "><div class="fh">Misfits Market</div><div class="fr "><b class="dot"></b></div><div class="fr "></div><div class="fr "></div><div class="fr "></div></div><div class="fc me"><div class="fh">FreshRoute</div><div class="fr "></div><div class="fr "><b class="dot"></b></div><div class="fr close"><b class="dot"></b></div><div class="fr close"><b class="dot"></b></div></div></div><div class="fleg"><span><b class="dot"></b> Offers it</span><span><i>Gap</i> None of the four offers it</span><span class="fn"><strong>2 of 4</strong> rows are gaps, and both are the core of FreshRoute.</span></div><p class="src">I audited Too Good To Go. Teammates audited the other three. Marks summarize the team’s audit findings, not a full feature census.</p></div>
-  <div class="rows"><div class="rv"><i>01</i><h3>Built for the buyer</h3><p>Every product had polished browsing, filters, and allergen info for the person receiving food.</p></div><div class="rv"><i>02</i><h3>Thin on logistics</h3><p>Only Too Good To Go offered management tools for the businesses giving food, and none told the receiving side when food was on its way.</p></div><div class="rv"><i>03</i><h3>No one tracked condition</h3><p>Not one product showed how long perishable food had been out of refrigeration.</p></div></div>
+  <div class="sh"><div class="k rv"><b>03</b>Research</div><h2 class="rv">We learned the workflow <em>where it happens.</em></h2><p class="rv">Most of what we know came from two people who move the food: a pantry coordinator at UNT and a driver at the regional food bank.</p></div>
+  <div class="meth">
+    <div class="rv"><b>Contextual inquiry and interview</b><span>Cody Kimpton, Diamond Eagle Basic Needs Hub at UNT, at the Hub</span></div>
+    <div class="rv"><b>Food bank interview</b><span>Poncho, manager and driver at Tarrant Area Food Bank</span></div>
+    <div class="rv"><b>Competitive feature analysis</b><span>Too Good To Go, HelloFresh, Plentiful, Misfits Market</span></div>
+    <div class="rv"><b>Heuristic and perspective audits</b><span>Careit, the donation platform pantries use today: 40 findings</span></div>
+    <div class="rv"><b>Desk research</b><span>How Tarrant Area and North Texas Food Banks supply their pantries</span></div>
+  </div>
+  <div class="figpair"><figure><div class="fig dk rv"><img src="../../assets/img/freshroute/storeroom.webp" width="468" height="213" alt="The Hub’s storeroom during the contextual inquiry." loading="lazy"></div><figcaption>The Hub’s storeroom during the contextual inquiry.</figcaption></figure><figure><div class="fig dk rv"><img src="../../assets/img/freshroute/portal.webp" width="468" height="213" alt="The food bank ordering portal Cody orders from every week." loading="lazy"></div><figcaption>The food bank ordering portal Cody orders from every week.</figcaption></figure></div>
+  <div class="bento" style="margin-top:50px">
+    <div class="bc stat rv" style="grid-column:span 4"><div class="n">73.9M</div><p>tons of surplus food in the US in 2023, worth $382 billion</p></div>
+    <div class="bc stat rv" style="grid-column:span 4;--v:.02" style="--d:0.07s"><div class="n">~2%</div><div><p>of surplus food gets donated. Most is wasted before it reaches a pantry.</p><div class="meter"><u></u></div></div></div>
+    <div class="bc stat rv" style="grid-column:span 4" style="--d:0.14s"><div class="n">560+</div><p>partner pantries and agencies supplied by Tarrant Area Food Bank across 13 counties, including Denton</p></div>
+  </div>
+  <p class="src rv">ReFED, U.S. Food Waste Report 2025. Tarrant Area Food Bank, tafb.org.</p>
+  <div class="panel rv" style="margin-top:40px"><div class="k">How a pantry gets food from its parent food bank</div><h3 style="font-size:clamp(24px,2.6vw,36px);margin-top:12px;max-width:760px">Three rules shape every delivery. FreshRoute had to work inside all of them.</h3>
+    <div class="rules"><div class="bc"><div class="n">3 days</div><p>Orders go in the online portal 3 business days ahead. Once released, nothing can change.</p></div><div class="bc"><div class="n">1 window</div><p>The truck arrives in a standing delivery window. The pantry waits out the whole window before it counts as late.</p></div><div class="bc"><div class="n">3 days</div><p>Volunteers check the invoice and sign before the driver leaves. Credits must be claimed within 3 business days.</p></div></div>
+    <p class="src">North Texas Food Bank, Agency Partner Guidebook 2023.</p></div>
 </div></section>
 
 <section data-label="Research"><div class="w">
-  <div class="sh"><div class="k rv"><b>04</b>Interviews</div><h2 class="rv">Asking <em>better questions.</em></h2><p class="rv">We wrote a recruiting screener to find people who actually make operational decisions at food banks, then built two discussion guides: one for food bank managers and one for grocery store managers. I reached out to managers at Albertsons and WinCo and helped coordinate interview scheduling.</p></div>
-  <div style="margin-top:26px"><p class="prose rv">Our professor critiqued both guides question by question, and the revisions changed how I write interviews:</p></div>
-  <div class="cols3" style="grid-template-columns:repeat(2,1fr)"><div class="bc rv " style="--d:0s"><h4>Before</h4><ul><li>“What are your biggest anxieties when donating?”</li><li>One probe asking how food is checked, sorted, recorded, and stored</li><li>A long “imagine a year from now” scenario</li></ul></div><div class="bc rv pick" style="--d:0.07s"><h4>After</h4><ul><li>“What do you do when difficulties come up?”</li><li>Separate questions for checking, sorting, and recording</li><li>“If you had a magic wand, what is the one thing you would change?”</li></ul></div></div>
-  <div class="panel rv" style="margin-top:30px"><div class="quote">“Scheduling interviews in advance, instead of approaching people on the spot, respects their time and leads to better conversations.”<b>Key learning from my weekly status report</b></div></div>
+  <div class="sh"><div class="k rv"><b>04</b>Competitors</div><h2 class="rv">Tracking exists, <em>just not for pantries.</em></h2><p class="rv">Each teammate inspected one app in October 2026. I took Too Good To Go. The FreshRoute column is our design, not a fifth audit.</p></div>
+  <div class="panel rv"><div class="k">Feature comparison · four products, seven capabilities</div><div class="fgrid"><div class="fc lab"><div class="fh"></div><div class="fr">Push or text notifications</div><div class="fr">Delivery tracking</div><div class="fr">Choose pickup or delivery time</div><div class="fr">Map of nearby locations</div><div class="fr">Digital check-in at pickup</div><div class="fr">Tools for partner organizations</div><div class="fr">Works without the app (SMS or link)</div></div><div class="fc "><div class="fh">Too Good To Go</div><div class="fr"></div><div class="fr"></div><div class="fr"><b class="dot"></b></div><div class="fr"></div><div class="fr"><b class="dot"></b></div><div class="fr"><b class="dot"></b></div><div class="fr"></div></div><div class="fc "><div class="fh">HelloFresh</div><div class="fr"><b class="dot"></b></div><div class="fr"><b class="dot"></b></div><div class="fr"><b class="dot"></b></div><div class="fr"></div><div class="fr"></div><div class="fr"></div><div class="fr"></div></div><div class="fc "><div class="fh">Plentiful</div><div class="fr"><b class="dot"></b></div><div class="fr"></div><div class="fr"></div><div class="fr"><b class="dot"></b></div><div class="fr"><b class="dot"></b></div><div class="fr"></div><div class="fr"></div></div><div class="fc "><div class="fh">Misfits Market</div><div class="fr"><b class="dot"></b></div><div class="fr"><b class="dot"></b></div><div class="fr"><b class="dot"></b></div><div class="fr"></div><div class="fr"></div><div class="fr"></div><div class="fr"><b class="dot"></b></div></div><div class="fc me"><div class="fh">FreshRoute</div><div class="fr"><b class="dot"></b></div><div class="fr"><b class="dot"></b></div><div class="fr"><b class="dot"></b></div><div class="fr"><b class="dot"></b></div><div class="fr"><b class="dot"></b></div><div class="fr"><b class="dot"></b></div><div class="fr"><b class="dot"></b></div></div></div><div class="fleg"><span><b class="dot"></b> Offers it</span><span>Most any one app covers: <strong style="color:var(--ink)">4 of 7</strong></span><span class="fn">Tracking exists, but only for a shopper waiting on a meal kit. <strong>No tool tracks food into a pantry.</strong></span></div></div>
+  <div class="heard" style="margin-top:16px">
+    <div class="bc rv"><b>Check-in works when it is one tap</b><p>Too Good To Go and Plentiful both check people in with a single scan or tap. We kept receiving to one tap per line.</p></div>
+    <div class="bc rv" style="--d:0.07s"><b>Careit stops at delivery</b><p>Our audit of Careit, the tool pantries use today, found 40 issues. It lists no quantities or storage needs and has nothing after the drop-off.</p></div>
+  </div>
 </div></section>
 
 <section data-label="People"><div class="w">
-  <div class="sh"><div class="k rv"><b>05</b>Findings and personas</div><h2 class="rv">“Oh, the truck’s here.” <em>One pantry manager, four details.</em></h2><p class="rv">Our richest interview was with a local food pantry manager who orders from the regional food bank, drives store pickups himself, and unloads the trucks. A few details from that conversation shaped everything after it:</p></div>
-  <div class="heard"><div class="bc rv" style="--d:0s"><b>Arrival is a guess</b><p>The regional truck comes “usually around 10 or 11,” depending on traffic, and it interrupts whatever he is in the middle of.</p></div><div class="bc rv" style="--d:0.07s"><b>Cold food gets turned away</b><p>The van has no cooling, and he cannot accept perishables when nobody knows how long they have been out of the fridge.</p></div><div class="bc rv" style="--d:0.14s"><b>Listings are vague</b><p>Unclear descriptions once led to five pallets of popcorn and 19-pound tubs of sour cream.</p></div><div class="bc rv" style="--d:0.21000000000000002s"><b>Every store works differently</b><p>One scans each can, another makes staff unbox items to scan them, another bags cans one by one.</p></div></div>
-  <div class="pers two2" style="margin-top:50px"><div class="pc rv" style="--d:0s"><div class="pav" style="background:linear-gradient(135deg,#ffb36b,#ff7a1a)">M</div><div class="pn">Maya</div><div class="pr">Persona, food pantry coordinator</div><p>Runs a pantry that sees about 600 household visits a week with one other staff member and rotating volunteers. Donations arrive by email, drop boxes, and surprise calls from drivers, so she cannot plan cold storage or staff. Weighing, sorting, and logging eat the time she would rather spend growing the pantry.</p><div class="pwin"><span>What FreshRoute gives Maya</span>A live ETA, a list of what is on the truck, and how long the cold items have been out, so she can plan staff and cold storage before the truck arrives.</div></div><div class="pc rv" style="--d:0.08s"><div class="pav" style="background:linear-gradient(135deg,#ffd23f,#ffb36b)">M</div><div class="pn">Max</div><div class="pr">Anti-persona, the solo shortcut</div><p>Picks up alone and skips the counts. Designing for Max reminded us that untracked handoffs are where food goes missing, so items are counted at both pickup and drop-off.</p><div class="pwin"><span>What FreshRoute gives Max</span>Items are counted at pickup and again at drop-off, so a handoff with nobody watching still leaves a record.</div></div></div>
-  <div class="emp rv"><div class="k">Empathy map · Maya, pantry coordinator · synthesized from the interview and persona, not a separate study</div>
-    <div class="egrid">
-      <div class="eq q1"><b>Says</b><ul><li>The truck comes sometime around 10 or 11.</li><li>Unclear listings cost us pallets we could not use.</li><li>I cannot take cold food if nobody knows how long it sat out.</li></ul></div>
-      <div class="eq q2"><b>Thinks</b><ul><li>If I plan for the wrong hour, the morning slips.</li><li>Staff and cold storage are fixed, donations are not.</li><li>Everything perishable is a risk I cannot check.</li></ul></div>
-      <div class="ecore"><div class="ec"><span>Maya</span><small>Pantry coordinator</small></div></div>
-      <div class="eq q3"><b>Does</b><ul><li>Takes donations by email, drop box, and surprise calls.</li><li>Weighs, sorts, and logs by hand.</li><li>Drops what she is doing when a truck pulls in.</li></ul></div>
-      <div class="eq q4"><b>Feels</b><ul><li>Interrupted by arrivals she could not predict.</li><li>Wary of perishables she cannot vouch for.</li><li>Stretched across about 600 household visits a week.</li></ul></div>
-    </div>
-    <div class="egp"><div class="pain"><b>Pains</b>Arrival is a guess. Listings are vague. Nobody knows how long cold food has been out.</div><div class="gain"><b>Gains</b>A live ETA. A clear list of what is on the truck. Time out of the fridge, shown before she decides to accept.</div></div>
+  <div class="sh"><div class="k rv"><b>05</b>Stakeholders</div><h2 class="rv">Who touches <em>a delivery.</em></h2><p class="rv">Five groups handle the food before it reaches a family. We designed for the coordinator, and made sure the app was useful to everyone they depend on.</p></div>
+  <div class="stk rv">
+    <div class="node" style="grid-column:1;grid-row:1">Tarrant Area Food Bank<small>Poncho: truck and deliveries</small></div>
+    <div class="node" style="grid-column:3;grid-row:1">Volunteer drivers<small>Pickup runs to stores</small></div>
+    <div class="node core" style="grid-column:2;grid-row:2">Pantry coordinator<small>Primary user</small></div>
+    <div class="node" style="grid-column:1;grid-row:3">Households<small>About 600 visits a week</small></div>
+    <div class="node" style="grid-column:3;grid-row:2">Grocery stores<small>Donate surplus</small></div>
+    <div class="node anti" style="grid-column:3;grid-row:3">Anti-persona<small>Shrinkage risk</small></div>
+  </div>
+  <ul class="stknotes"><li class="rv">The coordinator decides whether a tool gets adopted, and gains the most from it.</li><li class="rv">Volunteer drivers are the ones being recorded, so the app has to help them too.</li><li class="rv">Stores only need an arrival time and a “ready” button, with no account.</li><li class="rv">The food bank’s partner services receive the receipts and credit requests.</li></ul>
+</div></section>
+
+<section data-label="People"><div class="w">
+  <div class="sh"><div class="k rv"><b>06</b>Persona and anti-persona</div><h2 class="rv">One person to help, <em>one gap to close.</em></h2></div>
+  <div class="pers two2">
+    <div class="pc rv"><div class="pav" style="background:linear-gradient(135deg,#d9f5a8,#b4eb69)">M</div><div class="pn">Maya</div><div class="pr">Persona · food pantry coordinator</div><p>Runs a pantry with about 600 household visits a week, one other staff member and rotating volunteers. Orders 3,000 to 6,000 lb a week from the regional food bank portal.</p><div class="pq">“You could be sending an important email and then it’s like, oh, the truck’s here.”</div><ul class="drv"><li><b>Pain:</b> donations arrive with little warning, and she can’t accept perishables if nobody knows how long they were out.</li><li><b>Design drivers:</b> warn before the truck arrives, time cold food from pickup, show quantities and storage up front.</li></ul></div>
+    <div class="pc anti rv" style="--d:0.07s"><div class="pav">M</div><div class="pn">Max</div><div class="pr">Anti-persona · the food scammer</div><p>A trusted volunteer who takes poorly tracked food and resells it online. We designed against him to close the gaps that make shrinkage easy, without treating volunteers as suspects.</p><div class="pq">“They’ll be alright, they already have enough stock.”</div><ul class="drv"><li><b>Solo pickups:</b> the front camera records the driver, and counts at pickup must match drop-off.</li><li><b>Untracked handoffs:</b> every receipt records who signed and what was short or damaged.</li><li><b>No timeline:</b> hard-brake, stop and gap markers on the drive video show what happened when.</li></ul></div>
+  </div>
+  <div class="words">
+    <div class="rv"><i>01</i><q>Every Thursday, we get a truck from Tarrant Area Food Bank … I kind of call them our big mama food bank.</q><div class="ww"><b>Wants</b>To plan the day around a delivery he can’t see coming</div></div>
+    <div class="rv"><i>02</i><q>Unless they’re actively timing when they took it out of the fridge, we don’t know how long it’s been out … we can’t accept it.</q><div class="ww"><b>Wants</b>Proof that cold food stayed cold</div></div>
+    <div class="rv"><i>03</i><q>It’s mostly just having the time for someone to go and pick up. Time slash staffing.</q><div class="ww"><b>Wants</b>Pickups that fit the staff he has</div></div>
+    <div class="rv"><i>04</i><q>He can’t see a pickup before he gets there, and with blankets as his only cold storage, how far he can drive is limited.</q><div class="ww"><b>Wants</b>To see each pickup, and how long it can stay cold, before he leaves</div></div>
+  </div>
+  <p class="src rv">1 to 3: Cody Kimpton, Diamond Eagle Basic Needs Hub (UNT), lightly edited. 4: Poncho, Tarrant Area Food Bank, paraphrased from our interview notes.</p>
+  <div style="margin-top:60px"><div class="panel jm rv"><div class="k">Journey map · a pantry manager’s week</div><div class="jsteps" style="margin-top:22px"><div>1. Check supply</div><div>2. Contact supplier</div><div>3. Schedule pickup</div><div>4. Pick up and transport</div><div>5. Organize and log</div><div>6. Distribute</div></div><svg viewBox="0 0 1200 230" role="img" aria-label="Journey map line: highest at scheduling, lowest at transport and logging"><line x1="0" x2="1200" y1="98.80000000000001" y2="98.80000000000001" stroke="rgba(255,255,255,.08)" stroke-dasharray="4 6"/><polyline fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5" points="100,112 300,54.80000000000001 500,32.80000000000001 700,134 900,164.8 1100,94.4"/><circle cx="100" cy="112" r="13" fill="#ffb547"/><circle cx="300" cy="54.80000000000001" r="13" fill="#b4eb69"/><circle cx="500" cy="32.80000000000001" r="13" fill="#b4eb69"/><circle cx="700" cy="134" r="13" fill="#ff8a73"/><circle cx="900" cy="164.8" r="13" fill="#ff8a73"/><circle cx="1100" cy="94.4" r="13" fill="#ffb547"/></svg><div class="jpain"><p>Portal only takes orders on certain days</p><p>Listings don’t say what or how much</p><p>Finding a cleared driver who is free</p><p>No cooling, so food arrives damaged or warm</p><p>Weighing and logging by hand, for hours</p><p>Hard to connect back to ordering</p></div><ul class="jmob"><li><i style="background:#ffb547"></i><div><b>1. Check supply</b>Portal only takes orders on certain days</div></li><li><i style="background:#b4eb69"></i><div><b>2. Contact supplier</b>Listings don’t say what or how much</div></li><li><i style="background:#b4eb69"></i><div><b>3. Schedule pickup</b>Finding a cleared driver who is free</div></li><li><i style="background:#ff8a73"></i><div><b>4. Pick up and transport</b>No cooling, so food arrives damaged or warm</div></li><li><i style="background:#ff8a73"></i><div><b>5. Organize and log</b>Weighing and logging by hand, for hours</div></li><li><i style="background:#ffb547"></i><div><b>6. Distribute</b>Hard to connect back to ordering</div></li></ul><div class="jlow"><b>Lowest points:</b> transport and logging, where food is out of sight and staff time disappears. That is where FreshRoute focuses.</div></div></div>
+</div></section>
+
+<section data-label="Design"><div class="w">
+  <div class="sh"><div class="k rv"><b>07</b>Needs and priorities</div><h2 class="rv">Two needs, <em>three things to build.</em></h2></div>
+  <div class="heard">
+    <div class="bc rv"><b>Need 1 · Monitor deliveries</b><p>Food bank managers need a way to monitor deliveries so they can predict turnaround time, prepare, and make sure donations arrive reliably.</p></div>
+    <div class="bc rv" style="--d:0.07s"><b>Need 2 · Simplify inventory</b><p>They need to always know what is on hand, sorted by category and expiration date, so it goes out before it spoils.</p></div>
+  </div>
+  <div class="figpair"><figure><div class="fig  rv"><img src="../../assets/img/freshroute/needs.webp" width="1012" height="569" alt="Big ideas for need 1: notifications and Handy Footage." loading="lazy"></div><figcaption>Big ideas for need 1: notifications and Handy Footage.</figcaption></figure><figure><div class="fig  rv"><img src="../../assets/img/freshroute/prio.webp" width="1003" height="564" alt="Our prioritization matrix: impact against feasibility." loading="lazy"></div><figcaption>Our prioritization matrix: impact against feasibility.</figcaption></figure></div>
+  <div class="rows">
+    <div class="rv"><i>01</i><h3>Live arrival time for every delivery</h3><p>The no-brainer. Notifications won on both impact and feasibility.</p></div>
+    <div class="rv"><i>02</i><h3>Check-in at the door, with credits</h3><p>Receive line by line, then claim anything short or damaged.</p></div>
+    <div class="rv"><i>03</i><h3>Cold-chain and drive record</h3><p>Handy Footage became recording with motion markers and a cold timer.</p></div>
   </div>
 </div></section>
 
-<section data-label="Ideation"><div class="w">
-  <div class="sh"><div class="k rv"><b>06</b>Ideation</div><h2 class="rv">From big idea <em>to one concept.</em></h2><p class="rv">We framed the opportunity as a Who / What / Wow: a food bank manager who can see deliveries in real time, alert the store before a driver arrives, and know food will show up in the same state it left.</p></div>
-  <figure><div class="fig  rv"><img src="../../assets/img/freshroute/big-idea.webp" alt="Our “Big Idea: Safe Transport” board, written during a class work session."></div><figcaption>Our “Big Idea: Safe Transport” board, written during a class work session.</figcaption></figure>
-  <div style="margin-top:36px"><p class="prose rv">Two need statements came out of the research. Food bank managers need a way to monitor deliveries so they can predict turnaround time and prepare. They also need simpler inventory, so they always know what is on hand, sorted by category and expiration date, before it spoils.</p></div>
-  <div style="margin-top:24px"><p class="prose rv">We sketched four concepts against those needs, then plotted them by user impact and feasibility.</p></div>
-  <div class="figpair"><figure><div class="fig  rv"><img src="../../assets/img/freshroute/impact.webp" alt="First pass on the whiteboard: impact against feasibility."></div><figcaption>First pass on the whiteboard: impact against feasibility.</figcaption></figure><figure><div class="fig  rv"><img src="../../assets/img/freshroute/matrix.webp" alt="The cleaned-up matrix. Notifications from FreshRoute scored highest on user impact while staying buildable."></div><figcaption>The cleaned-up matrix. Notifications from FreshRoute scored highest on user impact while staying buildable.</figcaption></figure></div>
-  <div class="cols3" style="grid-template-columns:repeat(3,1fr)"><div class="bc rv pick" style="--d:0s"><h4>Chosen</h4><ul><li><b>Notifications from FreshRoute.</b> Live ETAs for the food bank and the store, so both sides prep before the truck pulls in.</li></ul></div><div class="bc rv " style="--d:0.07s"><h4>Kept for later</h4><ul><li><b>Handy Footage.</b> Cargo video of the drive. Easy to build, but it only explains problems after they happen, while notifications prevent them.</li><li><b>Grocery Store Scanner.</b> Items logged at the store so they arrive already sorted. Feasible, with a smaller payoff.</li></ul></div><div class="bc rv " style="--d:0.14s"><h4>Cut</h4><ul><li><b>Camera Detection.</b> Auto-sorting produce with a camera at the food bank. It scored low on both impact and feasibility.</li></ul></div></div>
-  <figure><div class="fig  rv"><img src="../../assets/img/freshroute/storyboard.webp" alt="Storyboard: a grocery store manager wonders where the truck is, gets a heads-up, and is ready when it arrives."></div><figcaption>Storyboard: a grocery store manager wonders where the truck is, gets a heads-up, and is ready when it arrives.</figcaption></figure>
-</div></section>
-
-<section data-label="Ideation"><div class="w">
-  <div class="sh"><div class="k rv"><b>07</b>Studio</div><h2 class="rv">Sketch, <em>vote, repeat.</em></h2><p class="rv">Each of us sketched screens for the driver and the food bank manager, then we covered the table in sticky-note critique and dot-voted on what to keep.</p></div>
-  <div class="rows"><div class="rv"><i>01</i><h3>Color creates urgency</h3><p>Top vote. On time, slipping, and late each get their own color, glyph, and words.</p></div><div class="rv"><i>02</i><h3>Driver input feeds the system</h3><p>Each driver’s feedback updates the store’s pickup notes for the next person.</p></div><div class="rv"><i>03</i><h3>Multiple stops</h3><p>Several stops per route came second in the vote.</p></div><div class="rv"><i>04</i><h3>Gamification was cut</h3><p>Streaks and leaderboards felt stressful and distracting for someone driving.</p></div></div>
-  <figure><div class="fig  rv"><img src="../../assets/img/freshroute/sketches.webp" alt="Cleaned-up sketches of the driver dashboard, navigation, and the “what went wrong” screen."></div><figcaption>Cleaned-up sketches of the driver dashboard, navigation, and the “what went wrong” screen.</figcaption></figure>
-</div></section>
-
-<section data-label="Wireframes"><div class="w">
-  <div class="sh"><div class="k rv"><b>08</b>Wireframes</div><h2 class="rv">Two workspaces, <em>one promise.</em></h2><p class="rv">The sketches became mid-fidelity wireframes with two separate flows. Drivers get an iPad app that finds pickups, routes them, and locks in an arrival time. Food bank managers get a desk view that shows only the outcome: who is coming, when, with what, and what happened on the way.</p></div>
-  <figure><div class="fig  rv"><img src="../../assets/img/freshroute/flows.webp" alt="The driver flow (14 screens) and the food bank manager flow (6 screens), plus a text link for the store."></div><figcaption>The driver flow (14 screens) and the food bank manager flow (6 screens), plus a text link for the store.</figcaption></figure>
-  <div class="scrolly">
-    <div class="steps"><div class="st"><div class="n">01 · Driver dashboard</div><h3>Every listing leads with what the pantry needs to know.</h3><p>Drivers get an iPad app that finds pickups, routes them, and locks in an arrival time.</p><ol><li><i>1</i><div><b>Weight first</b><span>Each listing opens with weight, so nobody is surprised by five pallets.</span></div></li><li><i>2</i><div><b>Food type and pickup window</b><span>The details that went missing in the popcorn story now sit at the top of the card.</span></div></li><li><i>3</i><div><b>Arrival time locked in</b><span>Accepting a pickup commits the driver to a time the food bank can see.</span></div></li></ol></div><div class="st"><div class="n">02 · Driving view</div><h3>Quiet while the van moves.</h3><p>Gamification was cut because streaks felt stressful for someone behind the wheel, so this view does the opposite.</p><ol><li><i>1</i><div><b>Directions in the middle</b><span>The route is the whole screen, with nothing competing for attention.</span></div></li><li><i>2</i><div><b>ETA ring top right</b><span>A ring shows on time, slipping, or late, with its own color, glyph, and words.</span></div></li><li><i>3</i><div><b>Everything else stays out of the way</b><span>Pickup details wait until the van stops.</span></div></li></ol></div><div class="st"><div class="n">03 · Food bank view</div><h3>One screen for who is coming and what they carry.</h3><p>Managers get a desk view that shows only the outcome, so a truck pulling in stops being a surprise.</p><ol><li><i>1</i><div><b>Every truck on its way</b><span>Each delivery is listed with its own ETA.</span></div></li><li><i>2</i><div><b>What is on it</b><span>Contents are visible before the dock door opens, so cold storage and staff can be ready.</span></div></li><li><i>3</i><div><b>Time out of the fridge</b><span>Cold items show how long they have been out, which is what decides whether they can be accepted.</span></div></li></ol></div></div>
-    <div class="stage"><div class="glow"></div><div class="dev"><div class="bar"><i></i><i></i><i></i><span>freshroute.app</span></div><div class="scr"><div class="layer"><img src="../../assets/img/freshroute/driver-dashboard.webp" alt=""></div><div class="layer"><img src="../../assets/img/freshroute/driver-nav.webp" alt=""></div><div class="layer"><img src="../../assets/img/freshroute/manager-incoming.webp" alt=""></div></div></div><div class="ctr"></div></div>
+<section data-label="Design"><div class="w">
+  <div class="sh"><div class="k rv"><b>08</b>Design studio</div><h2 class="rv">Sketch, vote, <em>combine.</em></h2><p class="rv">Everyone sketched alone, then we dot-voted, grouped the sketches into three main ideas and worked the winner.</p></div>
+  <div class="figpair"><figure><div class="fig  rv"><img src="../../assets/img/freshroute/studio-1.webp" width="655" height="612" alt="Individual sketches and dot votes." loading="lazy"></div><figcaption>Individual sketches and dot votes.</figcaption></figure><figure><div class="fig  rv"><img src="../../assets/img/freshroute/studio-2.webp" width="655" height="612" alt="Grouping sketches into three main ideas." loading="lazy"></div><figcaption>Grouping sketches into three main ideas.</figcaption></figure></div>
+  <div class="votes rv"><span>Color creates urgency</span><span>User input feeds store descriptions</span><span>Multiple destinations</span><span>Useful metrics</span><span class="cut">Gamification</span></div>
+  <p class="src rv">Top votes. Gamification was cut by vote because it distracted and stressed drivers.</p>
+  <div class="cvp">
+    <div class="bc rv"><h4>Who</h4><p>Food bank managers, and the drivers and store managers they depend on.</p></div>
+    <div class="bc rv" style="--d:0.07s"><h4>What</h4><p>Real-time transit with live feedback. Alert the store before the driver arrives. Keep food secure on rough roads.</p></div>
+    <div class="bc rv" style="--d:0.14s"><h4>Wow</h4><p>Food arrives in the same state it was picked up, and a bad actor gets caught by the record, not by suspicion.</p></div>
   </div>
-  <p class="src" style="margin-top:80px">Wireframes are grayscale on purpose, because this round tested structure and content.</p>
+  <p class="src rv">Our value proposition, “Safe Transport,” as a who, what, wow board.</p>
+</div></section>
+
+<section data-label="Design"><div class="w">
+  <div class="sh"><div class="k rv"><b>09</b>Wireframes to app</div><h2 class="rv">Two flows, <em>gray first.</em></h2><p class="rv">We wireframed the driver flow (14 screens, from finding food to the drive report) and the manager flow (7 screens, from knowing what is coming to checking what happened) in grayscale, then inspected them against the persona and heuristics before adding any visual style.</p></div>
+  <figure><div class="fig  rv"><img src="../../assets/img/freshroute/wireflows.webp" width="1343" height="839" alt="Mid-fidelity flows, annotated. Driver flow on top, manager flow below." loading="lazy"></div><figcaption>Mid-fidelity flows, annotated. Driver flow on top, manager flow below.</figcaption></figure>
+  <div class="scrolly" style="margin-top:40px">
+    <div class="steps"><div class="st"><div class="n">01 · Pickups and map<span class="flowtag">Driver flow</span></div><h3>Every pickup, before the van leaves.</h3><p>Poncho told us he can’t see a pickup until he gets there. Now each store lists what it usually donates and when it is open.</p><ol><li><i>1</i><div><b>Open windows up front</b><span>Each store shows its pickup window and whether it is open now.</span></div></li><li><i>2</i><div><b>A key on the map</b><span>Store pins and their status share one legend, so nothing reads like an app logo.</span></div></li></ol></div><div class="st"><div class="n">02 · Store detail<span class="flowtag">Driver flow</span></div><h3>What and how much, by storage type.</h3><p>Listings that skip quantities were a pain point on the journey map. The store page lists items, weight and whether they need the fridge.</p><ol><li><i>1</i><div><b>Quantities and storage</b><span>Each line says how much and how it has to be stored.</span></div></li><li><i>2</i><div><b>One tap to add</b><span>Adding a store to the run keeps the driver in one flow.</span></div></li></ol></div><div class="st"><div class="n">03 · Navigation<span class="flowtag">Driver flow</span></div><h3>One leg at a time.</h3><p>Gamification was cut in the design studio because it distracted drivers. The driving view shows the next turn, the ETA ring and nothing else.</p><ol><li><i>1</i><div><b>The next turn only</b><span>Navigation shows one leg, which the heuristic review counted as a strength.</span></div></li><li><i>2</i><div><b>Recording on the road</b><span>The front camera records the run, so a solo pickup still leaves a record.</span></div></li></ol></div><div class="st"><div class="n">04 · Drive report<span class="flowtag">Driver flow</span></div><h3>Proof the food stayed cold.</h3><p>Cody can’t accept cold food without knowing how long it was out. The report shows time out of the fridge, stops and whether the truck stayed on schedule.</p><ol><li><i>1</i><div><b>Cold timer</b><span>Minutes out of the fridge are counted from pickup.</span></div></li><li><i>2</i><div><b>Markers on the footage</b><span>Hard brakes, stops and gaps are marked on the drive video.</span></div></li></ol></div><div class="st"><div class="n">05 · Incoming<span class="flowtag">Pantry flow</span></div><h3>The truck, against the delivery window.</h3><p>Pantries wait out the whole standing window before a truck counts as late. Incoming shows each order live, with a heads-up 15 minutes out.</p><ol><li><i>1</i><div><b>Live ETA ring</b><span>On time, slipping or late, each with its own color and words.</span></div></li><li><i>2</i><div><b>“Updated 8:16”</b><span>A timestamp says how fresh the location is.</span></div></li></ol></div><div class="st"><div class="n">06 · Run, live<span class="flowtag">Pantry flow</span></div><h3>Watch a volunteer run as it happens.</h3><p>For pickups from stores, the coordinator sees the driver, the stops and the recording without calling anyone.</p><ol><li><i>1</i><div><b>Stops and status</b><span>Each store on the run shows when it was picked up.</span></div></li><li><i>2</i><div><b>Footage in context</b><span>The live feed sits next to the route.</span></div></li></ol></div><div class="st"><div class="n">07 · Report review<span class="flowtag">Pantry flow</span></div><h3>What happened, in one sentence.</h3><p>The schedule chart used to read “Promise vs forecast.” After review it asks “Did the truck stay on schedule?” and gives the cause in a sentence.</p><ol><li><i>1</i><div><b>Plain-language chart</b><span>Named in the heuristic review as what works for “match with the real world.”</span></div></li><li><i>2</i><div><b>Counts that match</b><span>Items counted at pickup are checked against drop-off.</span></div></li></ol></div></div>
+    <div class="stage ipad"><div class="glow"></div><div class="dev"><div class="bar"><i></i><i></i><i></i><span>freshroute.pages.dev</span></div><div class="scr"><div class="layer"><img src="../../assets/img/freshroute/d-after-1.webp" alt="Pickups and map, final screen"><div class="wf"><span>WIREFRAME</span><img src="../../assets/img/freshroute/d-before-1.webp" alt=""></div></div><div class="layer"><img src="../../assets/img/freshroute/d-after-2.webp" alt="Store detail, final screen"><div class="wf"><span>WIREFRAME</span><img src="../../assets/img/freshroute/d-before-2.webp" alt=""></div></div><div class="layer"><img src="../../assets/img/freshroute/d-after-3.webp" alt="Navigation, final screen"><div class="wf"><span>WIREFRAME</span><img src="../../assets/img/freshroute/d-before-3.webp" alt=""></div></div><div class="layer"><img src="../../assets/img/freshroute/d-after-4.webp" alt="Drive report, final screen"><div class="wf"><span>WIREFRAME</span><img src="../../assets/img/freshroute/d-before-4.webp" alt=""></div></div><div class="layer"><img src="../../assets/img/freshroute/p-after-1.webp" alt="Incoming, final screen"><div class="wf"><span>WIREFRAME</span><img src="../../assets/img/freshroute/p-before-1.webp" alt=""></div></div><div class="layer"><img src="../../assets/img/freshroute/p-after-2.webp" alt="Run, live, final screen"><div class="wf"><span>WIREFRAME</span><img src="../../assets/img/freshroute/p-before-2.webp" alt=""></div></div><div class="layer"><img src="../../assets/img/freshroute/p-after-3.webp" alt="Report review, final screen"><div class="wf"><span>WIREFRAME</span><img src="../../assets/img/freshroute/p-before-3.webp" alt=""></div></div></div></div><div class="ctr"></div><div class="live"><i></i>LIVE PROTOTYPE</div><div class="sbar"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+  </div>
+</div></section>
+
+<section data-label="Usability"><div class="w">
+  <div class="sh"><div class="k rv"><b>10</b>Prototype</div><h2 class="rv">A Thursday delivery, <em>end to end.</em></h2><p class="rv">We built FreshRoute as a working iPad web app that installs to the home screen, and walked one real scenario through it.</p></div>
+  <div class="scen">
+    <ol class="tl rv">
+      <li><i>1</i><b>Order</b>Cody adds this week’s Tarrant Area Food Bank order from his portal confirmation.</li>
+      <li><i>2</i><b>In transit</b>The truck leaves the Fort Worth warehouse. Cody sees it live, against his delivery window.</li>
+      <li><i>3</i><b>15 minutes out</b>The iPad gives a heads-up: bring the pallet blanket for the cold lines.</li>
+      <li><i>4</i><b>At the door</b>A volunteer checks each line. One case of apples arrived crushed.</li>
+      <li><i>5</i><b>Credit</b>FreshRoute turns it into a credit request, due within 3 business days.</li>
+    </ol>
+    <figure><div class="fig dk rv"><img src="../../assets/img/freshroute/hero-incoming.webp" width="1054" height="736" alt="The heads-up, 15 minutes before the truck arrives." loading="lazy"></div><figcaption>The heads-up, 15 minutes before the truck arrives.</figcaption></figure>
+  </div>
+  <div class="demo">
+    <figure><div class="fig dk rv"><img src="../../assets/img/freshroute/demo.webp" width="1920" height="1080" alt="Sam’s first pickup run, a volunteer driver on FreshRoute." loading="lazy"></div><figcaption>Sam’s first pickup run, a volunteer driver on FreshRoute.</figcaption></figure>
+    <div class="bc rv"><div class="k">Try it</div><h3 style="font-size:26px;margin-top:10px">freshroute.pages.dev</h3><ul><li>Pantry adds an order</li><li>Food bank truck goes live</li><li>Heads-up 15 min out</li><li>Receive line by line</li><li>Credit request</li><li>Volunteer pickup run with recording</li></ul><a class="btnl" href="https://freshroute.pages.dev" target="_blank" rel="noopener">Open the prototype ↗</a><p class="src">Built for iPad. Works in any browser.</p></div>
+  </div>
+</div></section>
+
+<section data-label="Usability"><div class="w">
+  <div class="sh"><div class="k rv"><b>11</b>Heuristic evaluation</div><h2 class="rv">Scoring our own app <em>against Nielsen’s 10.</em></h2><p class="rv">Before testing with real users, we ran an expert review of the live app on iPad across all three flows, rating the worst issue under each heuristic from 0 to 4.</p></div>
+  <div class="score">
+    <div class="stbl rv"><div class="r h"><span>#</span><span>Heuristic</span><span>Worst</span><span>What works</span></div><div class="r"><span>1</span><b>Visibility of system status</b><span class="sev" data-s="2">2</span><em>Live ETA, heads-up, “Updated 8:16”</em></div><div class="r"><span>2</span><b>Match with the real world</b><span class="sev" data-s="1">1</span><em>Plain-language schedule chart</em></div><div class="r"><span>3</span><b>User control and freedom</b><span class="sev" data-s="3">3</span><em>Remove order, switch person</em></div><div class="r"><span>4</span><b>Consistency and standards</b><span class="sev" data-s="1">1</span><em>One status vocabulary, one ring</em></div><div class="r"><span>5</span><b>Error prevention</b><span class="sev" data-s="2">2</span><em>Temperature and signer required</em></div><div class="r"><span>6</span><b>Recognition over recall</b><span class="sev" data-s="2">2</span><em>Map keys on every map</em></div><div class="r"><span>7</span><b>Flexibility and efficiency</b><span class="sev" data-s="1">1</span><em>One-tap call-ahead, defaults</em></div><div class="r"><span>8</span><b>Aesthetic, minimalist design</b><span class="sev" data-s="2">2</span><em>Navigation shows one leg only</em></div><div class="r"><span>9</span><b>Recover from errors</b><span class="sev" data-s="1">1</span><em>Location errors name the fix</em></div><div class="r"><span>10</span><b>Help and documentation</b><span class="sev" data-s="2">2</span><em>Helper text, map keys</em></div></div>
+    <div class="sevk rv" style="--d:0.07s"><div class="bc"><div class="k">Severity 0 to 4</div><div class="row"><i style="background:#ff8a73">3</i>Major</div><div class="row"><i style="background:#ffb547">2</i>Minor</div><div class="row"><i style="background:#8e949e">1</i>Cosmetic</div><p>No catastrophes. One major issue, six minor, four cosmetic.</p><small>Expert review of the live app on iPad, all three flows.</small></div></div>
+  </div>
+</div></section>
+
+<section data-label="Usability"><div class="w">
+  <div class="sh"><div class="k rv"><b>12</b>Key findings</div><h2 class="rv">What to <em>fix first.</em></h2></div>
+  <div class="find">
+    <div class="bc rv"><img src="../../assets/img/freshroute/f-receipt.webp" width="391" height="247" alt="Receiving screen" loading="lazy"><div class="tx"><span class="sv"><i style="background:#ff8a73">3</i>Major</span><h3>A signed receipt is final</h3><p>Mark the wrong line and the credit request is wrong, with no way back.</p><div class="fx"><b>Fix:</b> editable until the credit is sent.</div></div></div>
+    <div class="bc rv" style="--d:0.07s"><img src="../../assets/img/freshroute/f-arrive.webp" width="391" height="247" alt="Driver navigation screen" loading="lazy"><div class="tx"><span class="sv"><i style="background:#ffb547">2</i>Minor</span><h3>The truck can “finish” before the pantry signs</h3><p>“I’m at the pantry” shows from 39 miles away.</p><div class="fx"><b>Fix:</b> show it only on arrival, and wait for the signature.</div></div></div>
+    <div class="bc rv" style="--d:0.14s"><img src="../../assets/img/freshroute/f-invoice.webp" width="391" height="247" alt="Add a delivery screen" loading="lazy"><div class="tx"><span class="sv"><i style="background:#ffb547">2</i>Minor</span><h3>Invoice entry depends on syntax</h3><p>Volunteers must remember to type “(frozen)”.</p><div class="fx"><b>Fix:</b> a storage picker per line, or import from the portal.</div></div></div>
+  </div>
+  <div class="sh" style="padding:90px 0 10px"><div class="k rv"><b>13</b>Before and after</div><h2 class="rv" style="font-size:clamp(32px,3.6vw,52px)">Fixed during <em>this review cycle.</em></h2></div>
+  <div class="ba">
+    <div class="bc rv"><h3>Maps explain themselves</h3><p>Before: pins with no key, and “FB” and “P” badges that read like app logos. After: a key on every map, with house and warehouse pins.</p><div class="bapair"><figure><img src="../../assets/img/freshroute/map-before.webp" width="578" height="391" alt="Map before" loading="lazy"><span>BEFORE</span></figure><b>→</b><figure class="af"><img src="../../assets/img/freshroute/map-after.webp" width="578" height="391" alt="Map after" loading="lazy"><span>AFTER</span></figure></div></div>
+    <div class="bc rv" style="--d:0.07s"><h3>The chart tells you why</h3><p>Before: “Promise vs forecast,” a line nobody could read. After: “Did the truck stay on schedule?” with the cause in a sentence.</p><div class="bapair"><figure><img src="../../assets/img/freshroute/chart-before.webp" width="578" height="197" alt="Chart before" loading="lazy"><span>BEFORE</span></figure><b>→</b><figure class="af"><img src="../../assets/img/freshroute/chart-after.webp" width="578" height="391" alt="Chart after" loading="lazy"><span>AFTER</span></figure></div></div>
+  </div>
 </div></section>
 
 <section data-label="Next"><div class="w">
-  <div class="sh"><div class="k rv"><b>09</b>Next</div><h2 class="rv">What we are <em>testing now.</em></h2></div>
-  <div class="rows"><div class="rv"><i>01</i><h3>Cognitive walkthrough</h3><p>Each of us takes one task with Maya. Mine is sorting a delivery by expiration date after it arrives, so the least food is wasted. For every step: is the action available, does she know it is the right one, and does she get feedback?</p></div><div class="rv"><i>02</i><h3>Usability testing</h3><p>With a food bank manager, volunteers, and a grocery store manager.</p></div><div class="rv"><i>03</i><h3>Success measures</h3><p>Less time waiting at the dock, deliveries prepped before the truck arrives, and less food spoiled during handoff.</p></div><div class="rv"><i>04</i><h3>Later</h3><p>Item logging at the store, so donations arrive already sorted by category and expiration date.</p></div></div>
-  <div class="panel rv" style="margin-top:50px"><div class="quote">“The best idea on our board answered the question everyone kept asking: when is the truck getting here?”<b>What this project has taught me so far</b></div></div>
+  <div class="sh"><div class="k rv"><b>14</b>Next steps</div><h2 class="rv">Where FreshRoute <em>goes from here.</em></h2></div>
+  <div class="honest">
+    <div class="bc rv"><h3>Testimonials come after testing</h3><p>We haven’t run user testing yet, so this page has no quotes about the app. When we test with Cody and his volunteers, this section will carry a direct quote and how many stakeholders would use FreshRoute.</p></div>
+    <div class="bc rv" style="--d:0.07s"><h3>Who we’ll test with</h3><ul><li>Pantry coordinator</li><li>Two volunteer drivers</li><li>Food bank partner services</li><li>A grocery store manager</li></ul></div>
+  </div>
+  <div class="nx" style="margin-top:16px">
+    <div class="bc rv"><div class="n">01</div><h3>Test it</h3><p>User testing with Cody, his volunteers and a store manager.</p></div>
+    <div class="bc rv" style="--d:0.07s"><div class="n">02</div><h3>Connect it</h3><p>Read orders from the food bank’s portal, and track the truck through their fleet system.</p></div>
+    <div class="bc rv" style="--d:0.14s"><div class="n">03</div><h3>Make it real</h3><p>Accounts and permissions, so a pantry can run it day to day.</p></div>
+  </div>
+  <div class="panel rv" style="margin-top:16px"><div class="quote" style="font-size:clamp(22px,2.4vw,34px)">We will call it a success if pantries wait less at the dock, prep deliveries before the truck arrives, and lose less food in the handoff.</div></div>
+  <div class="team rv"><div class="me">Rosly Tavarez<small>Project coordinator</small></div><div>Anaya Smith<small>Research</small></div><div>Stevie McLane<small>Design</small></div><div>Alyssa Cuarenta<small>Usability</small></div></div>
 </div></section>
 
 <footer class="pf-foot"><div class="pf-card"><span class="pf-blobs" aria-hidden="true"><b></b><b></b><b></b></span><div class="pf-glass"><p>Big ideas, made useful.</p><a class="pf-mail" href="mailto:roslytav@gmail.com">roslytav@gmail.com</a></div></div><nav class="pf-fnav"><a href="../../">Home</a><a href="../../play/">Play</a><a href="../../about/">About me</a><a href="../../files/RoslyTavarez_Resume.pdf">Resume</a><a href="mailto:roslytav@gmail.com">Contact</a></nav><div class="pf-base"><span>© 2026 Rosly Tavarez</span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top ↑</a></div></footer><script>(function () {
@@ -308,7 +575,7 @@ figcaption{font-size:13.5px;color:var(--mute);padding:14px 4px 0}
   var A = [62, 60, 56], B = [244, 242, 238];
   function mix(t) { return 'rgb(' + A.map(function (a, i) { return Math.round(a + (B[i] - a) * t); }).join(',') + ')'; }
   var steps = q('.st'), layers = q('.layer'), ctr = q('.ctr')[0];
-  var setStep = function (i) { steps.forEach(function (s, k) { s.classList.toggle('on', k === i); }); layers.forEach(function (l, k) { l.classList.toggle('on', k === i); }); if (ctr) ctr.textContent = 'Screen ' + (i + 1) + ' of ' + layers.length; };
+  var setStep = function (i) { steps.forEach(function (s, k) { s.classList.toggle('on', k === i); }); layers.forEach(function (l, k) { l.classList.toggle('on', k === i); }); var stg = document.querySelector('.stage.ipad'); if (stg) { stg.classList.remove('flash'); void stg.offsetWidth; stg.classList.add('flash'); } q('.sbar b').forEach(function (b, k) { b.classList.toggle('done', k <= i); }); if (ctr) ctr.textContent = 'Screen ' + (i + 1) + ' of ' + layers.length; };
   setStep(0);
   var sio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) setStep(steps.indexOf(e.target)); }); }, { rootMargin: '-48% 0px -48% 0px' });
   steps.forEach(function (s) { sio.observe(s); });
@@ -330,5 +597,24 @@ figcaption{font-size:13.5px;color:var(--mute);padding:14px 4px 0}
   var tick = false;
   addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(function () { frame(); tick = false; }); } }, { passive: true });
   addEventListener('resize', frame); frame();
+})();
+(function () {
+  var v = document.getElementById('hv'); if (!v || !document.getElementById('vplay')) return;
+  var bp = document.getElementById('vplay'), bs = document.getElementById('vsnd');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  v.muted = true; v.defaultMuted = true;
+  function tryPlay() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function sync() { bp.textContent = v.paused ? 'Play' : 'Pause'; bp.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video'); bs.textContent = v.muted ? 'Sound on' : 'Sound off'; }
+  if (reduce) { v.removeAttribute('autoplay'); v.pause(); } else tryPlay();
+  ['play', 'pause', 'volumechange'].forEach(function (e) { v.addEventListener(e, sync); });
+  bp.onclick = function () { if (v.paused) tryPlay(); else v.pause(); };
+  bs.onclick = function () { v.muted = !v.muted; if (!v.muted) tryPlay(); };
+  var once = function () { if (v.paused && !reduce && !v.dataset.user) tryPlay(); removeEventListener('touchstart', once); removeEventListener('scroll', once); };
+  bp.addEventListener('click', function () { v.dataset.user = 1; });
+  addEventListener('touchstart', once, { passive: true }); addEventListener('scroll', once, { passive: true });
+  new IntersectionObserver(function (es) { es.forEach(function (e) { if (v.dataset.user || reduce) return; if (e.isIntersecting) tryPlay(); else v.pause(); }); }, { threshold: 0.15 }).observe(v);
+  sync();
+  var px = Array.prototype.slice.call(document.querySelectorAll('[data-px]'));
+  if (!reduce) addEventListener('scroll', function () { var y = scrollY; px.forEach(function (el) { el.style.setProperty('--y', (y * parseFloat(el.dataset.px)) + 'px'); }); }, { passive: true });
 })();
 </script></body></html>

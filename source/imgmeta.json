@@ -298,5 +298,165 @@
   "w": 740,
   "h": 1720,
   "full": "choretap/full/balance.png"
+ },
+ "freshroute/hero-incoming": {
+  "w": 1054,
+  "h": 736,
+  "full": "freshroute/full/hero-incoming.png"
+ },
+ "freshroute/app-home": {
+  "w": 1042,
+  "h": 728,
+  "full": "freshroute/full/app-home.png"
+ },
+ "freshroute/storeroom": {
+  "w": 468,
+  "h": 213,
+  "full": "freshroute/full/storeroom.png"
+ },
+ "freshroute/portal": {
+  "w": 468,
+  "h": 213,
+  "full": "freshroute/full/portal.png"
+ },
+ "freshroute/needs": {
+  "w": 1012,
+  "h": 569,
+  "full": "freshroute/full/needs.png"
+ },
+ "freshroute/prio": {
+  "w": 1003,
+  "h": 564,
+  "full": "freshroute/full/prio.png"
+ },
+ "freshroute/studio-1": {
+  "w": 655,
+  "h": 612,
+  "full": "freshroute/full/studio-1.png"
+ },
+ "freshroute/studio-2": {
+  "w": 655,
+  "h": 612,
+  "full": "freshroute/full/studio-2.png"
+ },
+ "freshroute/wow-board": {
+  "w": 884,
+  "h": 663,
+  "full": "freshroute/full/wow-board.png"
+ },
+ "freshroute/wireflows": {
+  "w": 1343,
+  "h": 839,
+  "full": "freshroute/full/wireflows.png"
+ },
+ "freshroute/d-before-1": {
+  "w": 440,
+  "h": 308,
+  "full": "freshroute/full/d-before-1.png"
+ },
+ "freshroute/d-before-2": {
+  "w": 440,
+  "h": 308,
+  "full": "freshroute/full/d-before-2.png"
+ },
+ "freshroute/d-before-3": {
+  "w": 440,
+  "h": 308,
+  "full": "freshroute/full/d-before-3.png"
+ },
+ "freshroute/d-before-4": {
+  "w": 516,
+  "h": 364,
+  "full": "freshroute/full/d-before-4.png"
+ },
+ "freshroute/d-after-1": {
+  "w": 440,
+  "h": 308,
+  "full": "freshroute/full/d-after-1.png"
+ },
+ "freshroute/d-after-2": {
+  "w": 440,
+  "h": 308,
+  "full": "freshroute/full/d-after-2.png"
+ },
+ "freshroute/d-after-3": {
+  "w": 440,
+  "h": 308,
+  "full": "freshroute/full/d-after-3.png"
+ },
+ "freshroute/d-after-4": {
+  "w": 440,
+  "h": 308,
+  "full": "freshroute/full/d-after-4.png"
+ },
+ "freshroute/p-before-1": {
+  "w": 598,
+  "h": 418,
+  "full": "freshroute/full/p-before-1.png"
+ },
+ "freshroute/p-before-2": {
+  "w": 598,
+  "h": 418,
+  "full": "freshroute/full/p-before-2.png"
+ },
+ "freshroute/p-before-3": {
+  "w": 862,
+  "h": 578,
+  "full": "freshroute/full/p-before-3.png"
+ },
+ "freshroute/p-after-1": {
+  "w": 598,
+  "h": 418,
+  "full": "freshroute/full/p-after-1.png"
+ },
+ "freshroute/p-after-2": {
+  "w": 598,
+  "h": 418,
+  "full": "freshroute/full/p-after-2.png"
+ },
+ "freshroute/p-after-3": {
+  "w": 598,
+  "h": 418,
+  "full": "freshroute/full/p-after-3.png"
+ },
+ "freshroute/demo": {
+  "w": 1920,
+  "h": 1080,
+  "full": "freshroute/full/demo.png"
+ },
+ "freshroute/f-receipt": {
+  "w": 391,
+  "h": 247,
+  "full": "freshroute/full/f-receipt.png"
+ },
+ "freshroute/f-arrive": {
+  "w": 391,
+  "h": 247,
+  "full": "freshroute/full/f-arrive.png"
+ },
+ "freshroute/f-invoice": {
+  "w": 391,
+  "h": 247,
+  "full": "freshroute/full/f-invoice.png"
+ },
+ "freshroute/map-before": {
+  "w": 578,
+  "h": 391,
+  "full": "freshroute/full/map-before.png"
+ },
+ "freshroute/chart-before": {
+  "w": 578,
+  "h": 197,
+  "full": "freshroute/full/chart-before.png"
+ },
+ "freshroute/map-after": {
+  "w": 578,
+  "h": 391,
+  "full": "freshroute/full/map-after.png"
+ },
+ "freshroute/chart-after": {
+  "w": 578,
+  "h": 391,
+  "full": "freshroute/full/chart-after.png"
  }
 }
