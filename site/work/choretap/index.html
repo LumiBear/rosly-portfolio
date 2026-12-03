@@ -420,7 +420,7 @@ h2,.sh h2{font-size:clamp(32px,9.6vw,44px)}
       <div><span>Scope</span><b>App, sticker kit, guest page</b></div>
     </div>
     <div class="hphone" data-px="-.04"><div class="vphone"><div class="vscreen" id="case-video">
-      <video id="cv" playsinline controls preload="metadata" poster="../../assets/video/choretap-walkthrough-poster.jpg" src="../../assets/video/choretap-walkthrough.mp4"></video></div></div></div>
+      <video id="cv" autoplay muted loop playsinline controls preload="auto" poster="../../assets/video/choretap-walkthrough-poster.jpg" src="../../assets/video/choretap-walkthrough.mp4"></video></div></div></div>
     <div class="toast" style="left:calc(50% - 560px);top:290px;transform:translateY(var(--y,0)) rotate(-4deg)" data-px=".11"><small>CT-01 · 12 MIN AGO</small>Jonah took the trash out</div>
     <div class="toast" style="right:calc(50% - 600px);top:520px;background:var(--pinkS);transform:translateY(var(--y,0)) rotate(3deg)" data-px=".16"><small>CT-02 · JUST NOW</small>Priya emptied the dishwasher</div>
     <div class="disc" style="left:calc(50% - 470px);top:520px;transform:translateY(var(--y,0))" data-px=".2"><svg viewBox="0 0 24 24" width="46" height="46" fill="#ffc94a" stroke="#ffc94a" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div>
@@ -731,4 +731,4 @@ h2,.sh h2{font-size:clamp(32px,9.6vw,44px)}
   addEventListener('resize', frame);
   frame();
 })();
-</script></body></html>
+</script><script>(function(){var v=document.getElementById("cv");if(!v)return;var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;v.muted=true;v.defaultMuted=true;var u=false;v.addEventListener("volumechange",function(){if(!v.muted)u=true});v.addEventListener("pause",function(){if(!v.ended&&document.visibilityState==="visible"&&!v.seeking)u=true});function go(){var p=v.play();if(p&&p.catch)p.catch(function(){})}if(rm){v.pause();return}go();new IntersectionObserver(function(es){es.forEach(function(e){if(u)return;if(e.isIntersecting)go();else{v.pause();u=false}})},{threshold:.2}).observe(v);addEventListener("touchstart",function(){if(!u&&v.paused)go()},{once:true,passive:true})})();</script></body></html>
