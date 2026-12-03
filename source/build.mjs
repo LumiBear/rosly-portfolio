@@ -113,8 +113,8 @@ function blocks(list) {
 }
 
 /* ───────── shared chrome ───────── */
-const RESUME_PAGES = '/assets/img/files/RoslyTavarez_Resume-1.webp';
-const resumeAttrs = `data-view data-title="Résumé" data-pages="${RESUME_PAGES}" data-download="RoslyTavarez_Resume.pdf" data-dl-href="/files/RoslyTavarez_Resume.pdf"`;
+const RESUME_PAGES = '/assets/img/files/RoslyTavarez_Resume-1.webp?v=2026-12';
+const resumeAttrs = `data-view data-title="Résumé" data-pages="${RESUME_PAGES}" data-download="RoslyTavarez_Resume.pdf" data-dl-href="/files/RoslyTavarez_Resume.pdf?v=2026-12"`;
 
 function header(current) {
   const a = (href, label, key) => `<a href="${href}" ${current === key ? 'aria-current="page"' : ''}>${label}</a>`;
@@ -374,7 +374,7 @@ function aboutPage() {
       ${about.more.map((t) => `<p data-reveal="rise">${t}</p>`).join('')}
       <div class="about__cta" data-reveal="rise">
         <button type="button" class="btn" ${resumeAttrs}>View résumé</button>
-        <a class="btn btn--glass" href="/files/RoslyTavarez_Resume.pdf" download="RoslyTavarez_Resume.pdf">${icon('download')} Download PDF</a>
+        <a class="btn btn--glass" href="/files/RoslyTavarez_Resume.pdf?v=2026-12" download="RoslyTavarez_Resume.pdf">${icon('download')} Download PDF</a>
         <button type="button" class="btn btn--glass" data-contact>Get in touch</button>
       </div>
     </div>
