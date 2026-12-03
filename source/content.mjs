@@ -22,7 +22,7 @@ export const projects = [
     tags: ['Research', 'Prototype', 'Heuristic review'],
     role: 'Project coordinator · team of four',
     timeline: 'Fall 2026',
-    team: 'Maroon Moose (4 UX design students)',
+    team: 'Team of four UX design students',
     tools: 'Google Forms & Sheets, interview guides, whiteboard workshops, paper prototypes',
     cover: 'freshroute/cover',
     sections: [

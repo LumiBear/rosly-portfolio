@@ -37,11 +37,11 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   v.muted = true; v.defaultMuted = true;
   function tryPlay() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-  function sync() { bp.textContent = v.paused ? 'Play' : 'Pause'; bp.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video'); bs.textContent = v.muted ? 'Sound on' : 'Sound off'; }
+  function sync() { bp.textContent = v.paused ? 'Play' : 'Pause'; bp.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video');  }
   if (reduce) { v.removeAttribute('autoplay'); v.pause(); } else tryPlay();
   ['play', 'pause', 'volumechange'].forEach(function (e) { v.addEventListener(e, sync); });
   bp.onclick = function () { if (v.paused) tryPlay(); else v.pause(); };
-  bs.onclick = function () { v.muted = !v.muted; if (!v.muted) tryPlay(); };
+  
   var once = function () { if (v.paused && !reduce && !v.dataset.user) tryPlay(); removeEventListener('touchstart', once); removeEventListener('scroll', once); };
   bp.addEventListener('click', function () { v.dataset.user = 1; });
   addEventListener('touchstart', once, { passive: true }); addEventListener('scroll', once, { passive: true });

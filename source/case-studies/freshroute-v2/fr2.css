@@ -228,7 +228,7 @@ figcaption{font-size:13.5px;color:var(--mute);padding:14px 4px 0}
 .toast2 small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--em);font-weight:800;margin-bottom:5px}
 .toast2.warn small{color:var(--or)}
 .t1{left:-130px;top:18%;transform:rotate(-3deg) translateY(var(--y,0))}.t2{right:-140px;bottom:16%;transform:rotate(2.5deg) translateY(var(--y,0))}
-.hmeta2{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;font-size:12px;font-weight:600;line-height:1.5;max-width:1100px;margin:64px auto 0;padding-top:26px;border-top:1px solid var(--line)}
+.hmeta2{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;font-size:12px;font-weight:600;line-height:1.5;max-width:1100px;margin:64px auto 0;padding-top:26px;border-top:1px solid var(--line)}
 .hmeta2 span{display:block;color:var(--mute)}.hmeta2 b{font-weight:700}
 .goals{display:grid;gap:14px}
 .goal{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:22px 24px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
@@ -341,7 +341,7 @@ figcaption{font-size:13.5px;color:var(--mute);padding:14px 4px 0}
 .stage.ipad .layer.on{opacity:1;transform:none}
 .stage.ipad .layer>img{transform-origin:70% 40%}
 .stage.ipad .layer.on>img{animation:kb 9s ease-in-out infinite alternate}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07) translate(-1.2%,-1%)}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.035) translate(-.6%,-.5%)}}
 .stage.ipad .layer .wf{opacity:0;transform:translate(-14px,24px) rotate(-3deg);transition:opacity .5s .35s,transform .7s .35s var(--ease)}
 .stage.ipad .layer.on .wf{opacity:1;transform:rotate(-2deg)}
 .stage.ipad .scr::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 40%,rgba(180,235,105,.14) 50%,transparent 60%);background-size:250% 100%;background-position:120% 0;z-index:3}
@@ -374,3 +374,9 @@ figcaption{font-size:13.5px;color:var(--mute);padding:14px 4px 0}
 
 .stbl.in .r:nth-child(2) .sev{animation-delay:0.00s}.stbl.in .r:nth-child(3) .sev{animation-delay:0.07s}.stbl.in .r:nth-child(4) .sev{animation-delay:0.14s}.stbl.in .r:nth-child(5) .sev{animation-delay:0.21s}.stbl.in .r:nth-child(6) .sev{animation-delay:0.28s}.stbl.in .r:nth-child(7) .sev{animation-delay:0.35s}.stbl.in .r:nth-child(8) .sev{animation-delay:0.42s}.stbl.in .r:nth-child(9) .sev{animation-delay:0.49s}.stbl.in .r:nth-child(10) .sev{animation-delay:0.56s}.stbl.in .r:nth-child(11) .sev{animation-delay:0.63s}
 .stage.ipad .ctr{bottom:-46px}
+.tablet{padding:0;border-radius:24px;background:#141518;overflow:hidden}
+.tablet .tscreen{border-radius:0}
+.tablet::after{display:none}
+.tabwrap{max-width:1040px}
+@media(max-width:700px){.tablet{border-radius:16px}}
+.live{top:6px!important;right:12px;padding:4px 9px;font-size:9.5px}

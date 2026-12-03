@@ -7,7 +7,7 @@ const IMG = (n) => `${R}assets/img/freshroute/${n}.webp`;
 const VID = `${R}assets/video/freshroute-walkthrough.mp4`;
 const POSTER = `${R}assets/video/freshroute-walkthrough-poster.jpg`;
 const HASVID = fs.existsSync('/home/claude/repo/site/assets/video/freshroute-walkthrough.mp4');
-const AR = process.env.AR || '1.43';
+const AR = '1.7778';
 const FONTS = `${R}assets/fonts/`;
 const fontFace = `@font-face{font-family:"PJS";src:url(${FONTS}plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}@font-face{font-family:Unbounded;src:url(${FONTS}unbounded-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Schibsted Grotesk";src:url(${FONTS}schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}`;
 const css = fs.readFileSync('/tmp/fr2/fr2.css', 'utf8');
@@ -44,9 +44,8 @@ const STEPS = [
   { img: 'd-after-2', wf: 'd-before-2', flow: 'Driver flow', n: '02 · Store detail', t: 'What and how much, by storage type.', p: 'Listings that skip quantities were a pain point on the journey map. The store page lists items, weight and whether they need the fridge.', notes: [['Quantities and storage', 'Each line says how much and how it has to be stored.'], ['One tap to add', 'Adding a store to the run keeps the driver in one flow.']] },
   { img: 'd-after-3', wf: 'd-before-3', flow: 'Driver flow', n: '03 · Navigation', t: 'One leg at a time.', p: 'Gamification was cut in the design studio because it distracted drivers. The driving view shows the next turn, the ETA ring and nothing else.', notes: [['The next turn only', 'Navigation shows one leg, which the heuristic review counted as a strength.'], ['Recording on the road', 'The front camera records the run, so a solo pickup still leaves a record.']] },
   { img: 'd-after-4', wf: 'd-before-4', flow: 'Driver flow', n: '04 · Drive report', t: 'Proof the food stayed cold.', p: 'Cody can’t accept cold food without knowing how long it was out. The report shows time out of the fridge, stops and whether the truck stayed on schedule.', notes: [['Cold timer', 'Minutes out of the fridge are counted from pickup.'], ['Markers on the footage', 'Hard brakes, stops and gaps are marked on the drive video.']] },
-  { img: 'p-after-1', wf: 'p-before-1', flow: 'Pantry flow', n: '05 · Incoming', t: 'The truck, against the delivery window.', p: 'Pantries wait out the whole standing window before a truck counts as late. Incoming shows each order live, with a heads-up 15 minutes out.', notes: [['Live ETA ring', 'On time, slipping or late, each with its own color and words.'], ['“Updated 8:16”', 'A timestamp says how fresh the location is.']] },
-  { img: 'p-after-2', wf: 'p-before-2', flow: 'Pantry flow', n: '06 · Run, live', t: 'Watch a volunteer run as it happens.', p: 'For pickups from stores, the coordinator sees the driver, the stops and the recording without calling anyone.', notes: [['Stops and status', 'Each store on the run shows when it was picked up.'], ['Footage in context', 'The live feed sits next to the route.']] },
-  { img: 'p-after-3', wf: 'p-before-3', flow: 'Pantry flow', n: '07 · Report review', t: 'What happened, in one sentence.', p: 'The schedule chart used to read “Promise vs forecast.” After review it asks “Did the truck stay on schedule?” and gives the cause in a sentence.', notes: [['Plain-language chart', 'Named in the heuristic review as what works for “match with the real world.”'], ['Counts that match', 'Items counted at pickup are checked against drop-off.']] },
+  { img: 'p-after-1', wf: 'p-before-1', flow: 'Pantry flow', n: '05 · Incoming', t: 'The truck, against the delivery window.', p: 'Pantries wait out the whole standing window before a truck counts as late. Incoming shows each order live, with a heads-up 15 minutes out.', notes: [['Live ETA ring', 'On time, slipping or late, each with its own color and words.'], ['What to bring', 'The heads-up says what the cold lines need, like the pallet blanket.']] },
+  { img: 'p-after-3', wf: 'p-before-3', flow: 'Pantry flow', n: '06 · Report review', t: 'What happened, in one sentence.', p: 'The schedule chart used to read “Promise vs forecast.” After review it asks “Did the truck stay on schedule?” and gives the cause in a sentence.', notes: [['Plain-language chart', 'Named in the heuristic review as what works for “match with the real world.”'], ['Footage below', 'The drive video sits under the chart, with stops and gaps marked.']] },
 ];
 
 const H = [
@@ -72,12 +71,12 @@ const body = `
   <div class="tabwrap rv" style="--d:.2s">
     <div class="tablet" data-px="-.03"><div class="tscreen" style="--ar:${AR}">
       <video id="hv" autoplay muted loop playsinline preload="auto" poster="${POSTER}"${HASVID ? ` src="${VID}"` : ""} aria-label="FreshRoute walkthrough on iPad"></video>
-      ${HASVID ? "" : "<!--"}<div class="vctl"><button type="button" id="vplay" aria-label="Pause video">Pause</button><button type="button" id="vsnd" aria-label="Turn sound on">Sound on</button></div>${HASVID ? "" : "-->"}
+      ${HASVID ? "" : "<!--"}<div class="vctl"><button type="button" id="vplay" aria-label="Pause video">Pause</button></div>${HASVID ? "" : "-->"}
     </div></div>
     <div class="toast2 t1" data-px=".09"><small>Heads-up · 15 min out</small>Bring the pallet blanket for the cold lines.</div>
     <div class="toast2 warn t2" data-px=".14"><small>Receiving · line 6</small>1 case of apples crushed. Credit request started.</div>
   </div>
-  <div class="hmeta2 rv"><div><span>Project</span><b>FreshRoute, food redistribution</b></div><div><span>My role</span><b>Project coordinator, team of four</b></div><div><span>Team</span><b>Maroon Moose</b></div><div><span>Timeline</span><b>Fall 2026</b></div><div><span>Shipped</span><b>Working iPad web app</b></div></div>
+  <div class="hmeta2 rv"><div><span>Project</span><b>FreshRoute, food redistribution</b></div><div><span>My role</span><b>Project coordinator, team of four</b></div><div><span>Timeline</span><b>Fall 2026</b></div><div><span>Shipped</span><b>Working iPad web app</b></div></div>
 </div></section>
 
 <section class="state" data-label="Overview"><div class="w">

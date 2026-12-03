@@ -370,23 +370,23 @@
   "full": "freshroute/full/d-before-4.png"
  },
  "freshroute/d-after-1": {
-  "w": 440,
-  "h": 308,
+  "w": 1600,
+  "h": 1200,
   "full": "freshroute/full/d-after-1.png"
  },
  "freshroute/d-after-2": {
-  "w": 440,
-  "h": 308,
+  "w": 1600,
+  "h": 1200,
   "full": "freshroute/full/d-after-2.png"
  },
  "freshroute/d-after-3": {
-  "w": 440,
-  "h": 308,
+  "w": 1600,
+  "h": 1200,
   "full": "freshroute/full/d-after-3.png"
  },
  "freshroute/d-after-4": {
-  "w": 440,
-  "h": 308,
+  "w": 1600,
+  "h": 1200,
   "full": "freshroute/full/d-after-4.png"
  },
  "freshroute/p-before-1": {
@@ -405,8 +405,8 @@
   "full": "freshroute/full/p-before-3.png"
  },
  "freshroute/p-after-1": {
-  "w": 598,
-  "h": 418,
+  "w": 1600,
+  "h": 1200,
   "full": "freshroute/full/p-after-1.png"
  },
  "freshroute/p-after-2": {
@@ -415,8 +415,8 @@
   "full": "freshroute/full/p-after-2.png"
  },
  "freshroute/p-after-3": {
-  "w": 598,
-  "h": 418,
+  "w": 1600,
+  "h": 900,
   "full": "freshroute/full/p-after-3.png"
  },
  "freshroute/demo": {
