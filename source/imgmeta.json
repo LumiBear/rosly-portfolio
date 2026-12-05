@@ -493,5 +493,50 @@
   "w": 1800,
   "h": 1391,
   "full": "play/full/photo-7.jpg"
+ },
+ "play/nature-1": {
+  "w": 1800,
+  "h": 1200,
+  "full": "play/full/nature-1.jpg"
+ },
+ "play/nature-2": {
+  "w": 1800,
+  "h": 1200,
+  "full": "play/full/nature-2.jpg"
+ },
+ "play/nature-3": {
+  "w": 1800,
+  "h": 1200,
+  "full": "play/full/nature-3.jpg"
+ },
+ "play/nature-4": {
+  "w": 1800,
+  "h": 1200,
+  "full": "play/full/nature-4.jpg"
+ },
+ "play/nature-5": {
+  "w": 1800,
+  "h": 1200,
+  "full": "play/full/nature-5.jpg"
+ },
+ "play/nature-6": {
+  "w": 1800,
+  "h": 1200,
+  "full": "play/full/nature-6.jpg"
+ },
+ "play/nature-7": {
+  "w": 1800,
+  "h": 1200,
+  "full": "play/full/nature-7.jpg"
+ },
+ "play/nature-8": {
+  "w": 1800,
+  "h": 1200,
+  "full": "play/full/nature-8.jpg"
+ },
+ "play/nature-9": {
+  "w": 1800,
+  "h": 1200,
+  "full": "play/full/nature-9.jpg"
  }
 }

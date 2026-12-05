@@ -410,13 +410,13 @@ function aboutPage() {
 /* ───────── play / side quests ───────── */
 function playPage() {
   const d = play.design;
-  const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const slug = (t) => t.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const tile = ([id, cap]) => `<div class="pg-tile">${figure(id, cap, { cls: 'pg-fig' })}</div>`;
   const sec = (id, kind, title, text, imgs) => `<section class="pg-sec" id="${id}" data-pg>
       <header class="pg-sec__head" data-reveal="rise">${kind ? `<p class="label">${kind}</p>` : ''}<h2>${title}</h2>${text ? `<p>${text}</p>` : ''}</header>
       <div class="pg-grid">${imgs.map(tile).join('')}</div>
     </section>`;
-  const photo = sec('photography', 'Photography', play.photo.title, play.photo.text, play.photo.imgs);
+  const photo = play.photos.map((p) => sec(slug(p.title), 'Photography', p.title, p.text, p.imgs)).join('');
   const designs = d.projects.map((p) => sec(slug(p.title), p.kind, p.title, p.text, p.imgs)).join('');
   const quests = play.quests.map((q) => `<article class="glass card quest" data-reveal="rise">
       <p class="label">${q.status}</p>
@@ -425,8 +425,9 @@ function playPage() {
     </article>`).join('');
   const link = (id, t, cls = '') => `<a class="pg-nav__a ${cls}" href="#${id}" data-nav="${id}">${t}</a>`;
   const nav = `<nav class="pg-nav" aria-label="Play sections">
-      ${link('photography', 'Photography')}
-      <span class="pg-nav__group">Graphic design</span>
+      <span class="pg-nav__group">Photography</span>
+      ${play.photos.map((p) => link(slug(p.title), p.title, 'pg-nav__sub')).join('')}
+      <span class="pg-nav__group pg-nav__group--gap">Graphic design</span>
       ${d.projects.map((p) => link(slug(p.title), p.title, 'pg-nav__sub')).join('')}
       <span class="pg-nav__rule" aria-hidden="true"></span>
       ${link('side-quests', 'Side quests')}

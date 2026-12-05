@@ -468,19 +468,37 @@ export const about = {
 
 export const play = {
   headline: 'Proof UX isn’t my only passion.',
-  photo: {
-    title: 'Transcended',
-    text: 'A photo series shot at night with flash: feathers, lace, glitter and light.',
-    imgs: [
-      ['play/photo-1', 'Kneeling in the grass, lit by flash'],
-      ['play/photo-2', 'Hands cupping a ball of light'],
-      ['play/photo-3', 'Knees dusted with blue and violet glitter'],
-      ['play/photo-4', 'White feathers against a starry dark'],
-      ['play/photo-5', 'Reaching up at the water’s edge'],
-      ['play/photo-6', 'Lace tied across the eyes'],
-      ['play/photo-7', 'Feather wings with lace straps'],
-    ],
-  },
+  photos: [
+    {
+      title: 'Transcended',
+      text: 'A photo series shot at night with flash: feathers, lace, glitter and light.',
+      imgs: [
+        ['play/photo-1', 'Kneeling in the grass, lit by flash'],
+        ['play/photo-2', 'Hands cupping a ball of light'],
+        ['play/photo-3', 'Knees dusted with blue and violet glitter'],
+        ['play/photo-4', 'White feathers against a starry dark'],
+        ['play/photo-5', 'Reaching up at the water’s edge'],
+        ['play/photo-6', 'Lace tied across the eyes'],
+        ['play/photo-7', 'Feather wings with lace straps'],
+      ],
+    },
+    {
+      title: 'Nature’s Clarity',
+      text: '',
+      imgs: [
+        ['play/nature-1', 'Lily pads crowding a pond'],
+        ['play/nature-2', 'Close-up of a weathered ledge'],
+        ['play/nature-3', 'Wet wooden boards in pale light'],
+        ['play/nature-4', 'Sun breaking through tree branches'],
+        ['play/nature-5', 'An open hand, softly focused'],
+        ['play/nature-6', 'Sunlight on rippling water'],
+        ['play/nature-7', 'A hand skimming moving water'],
+        ['play/nature-8', 'A lone stone in tall grass'],
+        ['play/nature-9', 'Peeling bark against green leaves'],
+      ],
+    },
+  ],
+
   intro:
     'Case studies are where I solve problems for people. This is where I play: posters, brand work, and small projects I build for the fun of it.',
   design: {
