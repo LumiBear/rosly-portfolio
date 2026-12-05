@@ -469,7 +469,7 @@ export const about = {
 export const play = {
   headline: 'Proof UX isn’t my only passion.',
   photo: {
-    title: 'Tracensed',
+    title: 'Transcended',
     text: 'A photo series shot at night with flash: feathers, lace, glitter and light.',
     imgs: [
       ['play/photo-1', 'Kneeling in the grass, lit by flash'],
