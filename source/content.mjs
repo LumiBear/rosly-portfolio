@@ -467,6 +467,20 @@ export const about = {
 };
 
 export const play = {
+  headline: 'Proof UX isn’t my only passion.',
+  photo: {
+    title: 'Photography',
+    text: 'A night series shot with flash: feathers, lace, glitter and light.',
+    imgs: [
+      ['play/photo-1', 'Kneeling in the grass, lit by flash'],
+      ['play/photo-2', 'Hands cupping a ball of light'],
+      ['play/photo-3', 'Knees dusted with blue and violet glitter'],
+      ['play/photo-4', 'White feathers against a starry dark'],
+      ['play/photo-5', 'Reaching up at the water’s edge'],
+      ['play/photo-6', 'Lace tied across the eyes'],
+      ['play/photo-7', 'Feather wings with lace straps'],
+    ],
+  },
   intro:
     'Case studies are where I solve problems for people. This is where I play: posters, brand work, and small projects I build for the fun of it.',
   design: {

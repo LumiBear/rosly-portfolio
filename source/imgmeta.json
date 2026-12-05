@@ -458,5 +458,40 @@
   "w": 578,
   "h": 391,
   "full": "freshroute/full/chart-after.png"
+ },
+ "play/photo-1": {
+  "w": 1391,
+  "h": 1800,
+  "full": "play/full/photo-1.jpg"
+ },
+ "play/photo-2": {
+  "w": 1800,
+  "h": 1391,
+  "full": "play/full/photo-2.jpg"
+ },
+ "play/photo-3": {
+  "w": 1800,
+  "h": 1391,
+  "full": "play/full/photo-3.jpg"
+ },
+ "play/photo-4": {
+  "w": 1800,
+  "h": 1391,
+  "full": "play/full/photo-4.jpg"
+ },
+ "play/photo-5": {
+  "w": 1391,
+  "h": 1800,
+  "full": "play/full/photo-5.jpg"
+ },
+ "play/photo-6": {
+  "w": 1800,
+  "h": 1391,
+  "full": "play/full/photo-6.jpg"
+ },
+ "play/photo-7": {
+  "w": 1800,
+  "h": 1391,
+  "full": "play/full/photo-7.jpg"
  }
 }

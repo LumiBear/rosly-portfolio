@@ -411,48 +411,45 @@ function aboutPage() {
 function playPage() {
   const d = play.design;
   const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const tabs = d.projects.map((p, n) => `<button type="button" role="tab" id="tab-${slug(p.title)}" aria-controls="panel-${slug(p.title)}" aria-selected="${n === 0}" tabindex="${n === 0 ? 0 : -1}" data-tab="${slug(p.title)}"><span class="ftab__name">${p.title}</span><span class="ftab__n">${p.imgs.length}</span></button>`).join('');
-  const panels = d.projects.map((p, n) => {
-    const many = p.imgs.length > 1;
-    const slides = p.imgs.map(([id, cap], k) => `<div class="car__slide" role="group" aria-roledescription="slide" aria-label="${k + 1} of ${p.imgs.length}">${figure(id, cap, { reveal: false })}</div>`).join('');
-    const thumbs = p.imgs.map(([id, cap], k) => `<button type="button" class="car__thumb" data-go="${k}" aria-label="Show image ${k + 1}: ${esc(strip(cap))}" ${k === 0 ? 'aria-current="true"' : ''}>${img(id, { sizes: '90px', alt: '' })}</button>`).join('');
-    return `<section class="fpanel ${n === 0 ? 'is-on' : ''}" role="tabpanel" id="panel-${slug(p.title)}" aria-labelledby="tab-${slug(p.title)}">
-      <div class="fpanel__text"><p class="label">${p.kind}</p><h3>${p.title}</h3><p>${p.text}</p></div>
-      <div class="car ${many ? '' : 'car--single'}" data-car>
-        <div class="car__track" tabindex="0" aria-label="${p.title} images">${slides}</div>
-        ${many ? `<div class="car__bar"><button type="button" class="car__btn" data-prev aria-label="Previous image">${icon('back')}</button><span class="car__count" aria-live="polite"><b data-cur>1</b> / ${p.imgs.length}</span><button type="button" class="car__btn" data-next aria-label="Next image">${icon('arrow')}</button></div>
-        <div class="car__thumbs">${thumbs}</div>` : ''}
-      </div>
+  const tile = ([id, cap]) => `<div class="pg-tile">${figure(id, cap, { cls: 'pg-fig' })}</div>`;
+  const sec = (id, kind, title, text, imgs) => `<section class="pg-sec" id="${id}" data-pg>
+      <header class="pg-sec__head" data-reveal="rise">${kind ? `<p class="label">${kind}</p>` : ''}<h2>${title}</h2>${text ? `<p>${text}</p>` : ''}</header>
+      <div class="pg-grid">${imgs.map(tile).join('')}</div>
     </section>`;
-  }).join('');
-  const projs = `<div class="folders" data-folders>
-      <div class="folders__tabs" role="tablist" aria-label="Graphic design projects">${tabs}</div>
-      <div class="folders__body glass">${panels}</div>
-    </div>`;
+  const photo = sec('photography', 'Photography', play.photo.title === 'Photography' ? 'Night series' : play.photo.title, play.photo.text, play.photo.imgs);
+  const designs = d.projects.map((p) => sec(slug(p.title), p.kind, p.title, p.text, p.imgs)).join('');
   const quests = play.quests.map((q) => `<article class="glass card quest" data-reveal="rise">
       <p class="label">${q.status}</p>
       <h3>${q.title}</h3>
       <p>${q.body}</p>
     </article>`).join('');
+  const link = (id, t, cls = '') => `<a class="pg-nav__a ${cls}" href="#${id}" data-nav="${id}">${t}</a>`;
+  const nav = `<nav class="pg-nav" aria-label="Play sections">
+      ${link('photography', 'Photography')}
+      <span class="pg-nav__group">Graphic design</span>
+      ${d.projects.map((p) => link(slug(p.title), p.title, 'pg-nav__sub')).join('')}
+      <span class="pg-nav__rule" aria-hidden="true"></span>
+      ${link('side-quests', 'Side quests')}
+    </nav>`;
   const body = `
-<section class="about play" style="${tint('play')}">
-  <p class="label" data-hero>Play</p>
-  <h1 class="about__title">Side quests.</h1>
-  <p class="lead" data-reveal="rise">${play.intro}</p>
-
-  <div class="about__sec">
-    <h2 class="h-section" data-reveal="rise">${d.title}</h2>
-    <p class="play__text" data-reveal="rise">${d.text}</p>
-    ${projs}
+<section class="pg" style="${tint('play')}">
+  <aside class="pg-side">
+    <p class="label" data-hero>Play</p>
+    <h1 class="pg-title">${play.headline}</h1>
+    <p class="pg-intro">${play.intro}</p>
+    ${nav}
+  </aside>
+  <div class="pg-main">
+    ${photo}
+    ${designs}
+    <section class="pg-sec" id="side-quests" data-pg>
+      <header class="pg-sec__head" data-reveal="rise"><p class="label">Building</p><h2>Side quests</h2></header>
+      <div class="quests pg-quests">${quests}</div>
+    </section>
   </div>
-
-  <div class="about__sec">
-    <h2 class="h-section" data-reveal="rise">More side quests</h2>
-    <div class="quests">${quests}</div>
-  </div>
-
-</section>`;
-  return shell({ title: 'Play · Rosly Tavarez', desc: play.intro, body, page: 'about', current: 'play', ogImage: '/assets/img/play/full/guppy-poster.jpg' });
+</section>
+<script>(function(){var as=[].slice.call(document.querySelectorAll('.pg-nav__a'));var map={};as.forEach(function(a){map[a.dataset.nav]=a});var on=null;function set(id){if(on===id)return;on=id;as.forEach(function(a){a.classList.toggle('is-on',a.dataset.nav===id)});var a=map[id];if(a&&a.scrollIntoView&&matchMedia('(max-width: 900px)').matches){var n=a.parentNode;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.clientWidth/2,behavior:'smooth'})}}var secs=[].slice.call(document.querySelectorAll('[data-pg]'));function tick(){var y=innerHeight*0.35,cur=secs[0].id;secs.forEach(function(s){if(s.getBoundingClientRect().top<y)cur=s.id});set(cur)}addEventListener('scroll',tick,{passive:true});tick();})();</script>`;
+  return shell({ title: 'Play · Rosly Tavarez', desc: play.intro, body, page: 'about', current: 'play', ogImage: '/assets/img/play/full/photo-1.jpg' });
 }
 
 function notFound() {
