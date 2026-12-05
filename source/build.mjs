@@ -416,7 +416,7 @@ function playPage() {
       <header class="pg-sec__head" data-reveal="rise">${kind ? `<p class="label">${kind}</p>` : ''}<h2>${title}</h2>${text ? `<p>${text}</p>` : ''}</header>
       <div class="pg-grid">${imgs.map(tile).join('')}</div>
     </section>`;
-  const photo = sec('photography', 'Photography', play.photo.title === 'Photography' ? 'Night series' : play.photo.title, play.photo.text, play.photo.imgs);
+  const photo = sec('photography', 'Photography', play.photo.title, play.photo.text, play.photo.imgs);
   const designs = d.projects.map((p) => sec(slug(p.title), p.kind, p.title, p.text, p.imgs)).join('');
   const quests = play.quests.map((q) => `<article class="glass card quest" data-reveal="rise">
       <p class="label">${q.status}</p>
