@@ -70,26 +70,24 @@
 
   /* ───────── scroll reveals ───────── */
   function reveals() {
-    // Everything comes into focus: a short rise out of a blur
+    // A short rise and fade in
     gsap.utils.toArray('[data-reveal="rise"]').forEach((el) => {
-      gsap.fromTo(el, { y: 28, opacity: 0, filter: 'blur(10px)' }, {
-        y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.1, ease: EXPO, clearProps: 'filter',
+      gsap.fromTo(el, { y: 28, opacity: 0 }, {
+        y: 0, opacity: 1, duration: 1.1, ease: EXPO,
         scrollTrigger: { trigger: el, start: 'top 90%', once: true },
       });
     });
     gsap.utils.toArray('[data-reveal="stagger"]').forEach((el) => {
-      gsap.fromTo(el.children, { y: 34, opacity: 0, filter: 'blur(8px)' }, {
-        y: 0, opacity: 1, filter: 'blur(0px)', duration: 1, ease: EXPO, stagger: 0.08, clearProps: 'filter',
+      gsap.fromTo(el.children, { y: 34, opacity: 0 }, {
+        y: 0, opacity: 1, duration: 1, ease: EXPO, stagger: 0.08,
         scrollTrigger: { trigger: el, start: 'top 88%', once: true },
       });
     });
-    // Images de-frost as they arrive
+    // Images rise in
     gsap.utils.toArray('[data-reveal="fig"]').forEach((fig) => {
       if (fig.classList.contains('fig--cover')) return;
-      const im = fig.querySelector('img');
       const tl = gsap.timeline({ scrollTrigger: { trigger: fig, start: 'top 88%', once: true } });
-      tl.fromTo(fig, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: EXPO })
-        .fromTo(im, { filter: 'blur(18px)', scale: 1.08 }, { filter: 'blur(0px)', scale: 1, duration: 1.4, ease: EXPO, clearProps: 'filter,transform' }, 0);
+      tl.fromTo(fig, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: EXPO });
     });
     const foot = document.querySelector('.site-foot__nav');
     if (foot) gsap.from(foot.children, { y: 20, opacity: 0, stagger: 0.05, duration: 0.9, ease: EXPO, scrollTrigger: { trigger: foot, start: 'top 96%', once: true } });
