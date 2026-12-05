@@ -513,7 +513,7 @@ html.js .fpanel:not(.is-on) { display: none; }
 .pg-nav__a:hover, .pg-nav__a.is-on { color: var(--ink); }
 .pg-nav__a.is-on { font-weight: 600; }
 .pg-nav__sub { padding-left: 14px; font-size: 16px; }
-.pg-nav__group { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 16px 0 4px; font-weight: 600; }
+.pg-nav__group { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 4px 0 4px; font-weight: 600; }
 .pg-nav__rule { display: block; height: 1px; background: var(--line); margin: 16px 0 8px; }
 .pg-main { min-width: 0; }
 .pg-sec { scroll-margin-top: calc(var(--head-h) + 24px); padding-bottom: clamp(56px, 8vh, 96px); }
@@ -542,3 +542,4 @@ html.js .fpanel:not(.is-on) { display: none; }
   .pg-sec { scroll-margin-top: calc(var(--head-h) + 72px); }
 }
 @media (max-width: 560px) { .pg-grid { columns: 1; } .pg-quests { grid-template-columns: 1fr; } }
+.pg-nav__group--gap { margin-top: 18px; }
