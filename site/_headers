@@ -2,3 +2,5 @@
   Cache-Control: public, max-age=604800
 /files/*
   Content-Disposition: inline
+/brainboard/*
+  X-Robots-Tag: noindex, nofollow
