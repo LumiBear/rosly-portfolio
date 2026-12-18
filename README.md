@@ -1,6 +1,6 @@
 # Rosly Tavarez — portfolio
 
-- The home page (`site/index.html` and the image, font and texture files beside it) is the new one-page portfolio built in Claude: work, case studies, play and about all live on it, reached by `#freshroute`, `#focus-mode`, `#choretap`, `#reverdi`, `#play` and `#about-me`. `site/_redirects` sends the old `/about/`, `/play/` and `/work/...` addresses there.
+- The home page (`site/index.html` and the image, font and texture files beside it) is the new one-page portfolio built in Claude: work, case studies, play and about all live on it, reached by `#freshroute`, `#focus-mode`, `#choretap`, `#reverdi`, `#play` and `#about-me`. Small pages at the old `/about/`, `/play/` and `/work/...` addresses forward visitors there. GitHub Pages serves the `gh-pages` branch, so a change goes live once `site/` is copied there.
 - `source/build.mjs` builds the older multi-page site. Running it now would overwrite the new `site/index.html`, so don't run it unless you mean to go back.
 - `site/` is the finished website. This is the folder you deploy (Cloudflare Pages, Netlify, GitHub Pages all work).
 - `source/content.mjs` holds every word on the site. Edit text there, then run `node build.mjs` from the `source` folder to regenerate the HTML in `site/` (it writes into `../site` automatically).
