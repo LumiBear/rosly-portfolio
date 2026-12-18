@@ -1,0 +1,10 @@
+/about/ /#about-me 301
+/about /#about-me 301
+/play/ /#play 301
+/play /#play 301
+/work/canvas/ /#focus-mode 301
+/work/freshroute/ /#freshroute 301
+/work/choretap/ /#choretap 301
+/work/reverdi/ /#reverdi 301
+/work/froth/ /#play 301
+/work/* /#work 301
