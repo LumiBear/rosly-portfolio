@@ -89,7 +89,7 @@ html.hi0{overflow:hidden}#hello.bye{opacity:0;visibility:hidden}#hello[hidden]{d
 <button class="enter open" tabindex="-1">Come in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 200 34"><path d="M3 19C42 9 92 7 168 13c10 1 19 1 27 0" pathlength="1" stroke-width="2.6"></path><path class="b" d="M181 4c5 3 10 6 15 9-6 4-11 8-15 13" pathlength="1" stroke-width="2.6"></path></svg></button></div></div>
 <img alt="" class="pk" src="ev-front2.webp"/><img alt="" class="sd" src="ev-sh.webp"/></div>
 <p class="hint">Press the seal to open</p>
-<div class="mt z" style="justify-content:flex-end"><button class="skip">Skip the letter</button></div>
+<div class="mt z" style="justify-content:flex-end"><button class="skip">Skip the letter</button><button aria-label="Recruiter? Read the 60-second overview" class="skip fast" style="order:-1"><span class="ov-lg">Recruiter? Read the </span>60-second overview</button></div>
 </div>
 <script>/* only greet people who arrive at the front door; links to a page inside go straight there */
 (location.hash.length>1&&location.hash!=='#top')?document.getElementById('hello').remove():document.documentElement.classList.add('hi0')</script>
@@ -102,7 +102,7 @@ nav a{display:flex;align-items:center;min-height:44px;width:calc(var(--w)*var(--
 nav a:first-child{margin-right:auto}nav a+a{margin-left:calc(12*var(--u))}
 nav a:hover{translate:0 2px;filter:contrast(1.5) brightness(.6)}
 </style>
-<nav aria-label="Main" class="top2 g"><div><a href="#work">Work</a><a href="#play">Play</a></div><a class="nm" href="#top">Rosly Tavarez</a><div><a href="#about-me">About</a><a href="https://rosly.org/files/RoslyTavarez_Resume.pdf" rel="noopener" target="_blank">Resume</a></div></nav>
+<nav aria-label="Main" class="top2 g"><div><a href="#work">Work</a><a href="#overview"><span class="ov-lg">60-second overview</span><span class="ov-sm">Overview</span></a><a href="#play">Play</a></div><a class="nm" href="#top">Rosly Tavarez</a><div><a href="#about-me">About</a><a href="https://rosly.org/files/RoslyTavarez_Resume.pdf" rel="noopener" target="_blank">Resume</a></div></nav>
 <style>
 /* ---- my work: black room, star-stitched title, then four printed cards that stack as you scroll ---- */
 main:not(.v-me,.v-play,.v-cs)>nav{display:none}
@@ -158,10 +158,44 @@ main:not(.v-me,.v-play,.v-cs)>nav{display:none}
 @media(max-width:760px){.top2{grid-template-columns:1fr 1fr;row-gap:2px}.top2 .nm{grid-column:1/-1;grid-row:1;justify-self:center;font-size:36px}.ix{padding-top:130px}.exp{padding-top:calc(385*var(--u));height:auto}.figma,.framer,.adobe,.claude,.miro{margin-top:30px}}
 </style>
 <section aria-labelledby="wkh" class="work" id="work">
-<div class="ix"><nav aria-label="Main" class="top2"><div><a href="#work">Work</a><a href="#play">Play</a></div><a class="nm" href="#top">Rosly Tavarez</a><div><a href="#about-me">About</a><a href="https://rosly.org/files/RoslyTavarez_Resume.pdf" rel="noopener" target="_blank">Resume</a></div></nav>
+<div class="ix"><nav aria-label="Main" class="top2"><div><a href="#work">Work</a><a href="#overview"><span class="ov-lg">60-second overview</span><span class="ov-sm">Overview</span></a><a href="#play">Play</a></div><a class="nm" href="#top">Rosly Tavarez</a><div><a href="#about-me">About</a><a href="https://rosly.org/files/RoslyTavarez_Resume.pdf" rel="noopener" target="_blank">Resume</a></div></nav>
 <div aria-hidden="true" class="pv"><img alt="" src="wk-fr.webp"/><img alt="" src="wk-fo.webp"/><img alt="" src="wk-ct.webp"/><img alt="" src="wk-rv.webp"/></div>
 <h1 id="wkh"><span class="vh">My work</span><canvas aria-hidden="true" data-st="w"></canvas></h1>
 <div class="rows"><a href="#freshroute"><b>FreshRoute</b><span>Delivery tracking for food pantries</span></a><a href="#focus-mode"><b>Focus Mode</b><span>Help in Canvas, right when you freeze</span></a><a href="#choretap"><b>ChoreTap</b><span>One tap, and the house knows it’s done</span></a><a href="#reverdi"><b>ReVerdi</b><span>Perfume made from invasive plants</span></a></div></div>
+<style>
+/* ---- recruiter overview: the short version, on one printed card ---- */
+.ov{position:relative;z-index:2;background:#000;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:clamp(32px,5vw,88px);align-items:start;max-width:1320px;margin:0 auto;padding:clamp(72px,12vh,140px) clamp(20px,5vw,72px) clamp(96px,16vh,180px);color:#e8ecf0;scroll-margin-top:24px}
+.ov-k{margin:0;font:700 12px/1 Syne,"Helvetica Neue",Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9aa3ab}
+.ov h2{margin:.28em 0 .32em;font:400 clamp(54px,5.6vw,92px)/1.02 RoslyScript,cursive;-webkit-text-stroke:.35px}
+.ov-lead{margin:0;max-width:28em;font:400 clamp(17px,1.2vw,19px)/1.6 Jost,"Helvetica Neue",Arial,sans-serif;color:#cfd6db}
+.ov-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.ov-acts a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font:700 14.5px/1 Syne,"Helvetica Neue",Arial,sans-serif;text-decoration:none;transition:background .2s,color .2s}
+.ov-b1{background:#e8ecf0;color:#0b0c0e}.ov-b1:hover{background:#fff}
+.ov-b2{border:1px solid rgba(232,236,240,.35);color:#e8ecf0}.ov-b2:hover{border-color:#e8ecf0}
+.ov-card{margin:0;padding:clamp(22px,2.8vw,42px) clamp(22px,3vw,46px);background:#e9e7e1 url(wk-paper.webp) center/cover;color:#17191d;rotate:-.6deg;box-shadow:0 34px 70px -24px rgba(0,0,0,.9);font:400 clamp(14.5px,1.05vw,16px)/1.6 Elite,"Courier New",monospace}
+.ov-card>div{display:grid;grid-template-columns:8.2em 1fr;gap:18px;padding:15px 0;border-top:1px dashed rgba(23,25,29,.28)}
+.ov-card>div:first-child{border-top:0;padding-top:4px}
+.ov-card dt{font:700 11px/1.9 Syne,"Helvetica Neue",Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#5b6168}
+.ov-card dd{margin:0}
+.ov-card a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.ov-card a:hover{text-decoration-thickness:2px}
+.ov :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:860px){.ov{grid-template-columns:1fr}.ov-card{rotate:0deg}.ov-card>div{grid-template-columns:1fr;gap:4px}}
+.mt .fast{margin-right:auto}.ov-sm{display:none}@media(max-width:760px){.ov-lg{display:none}.ov-sm{display:inline}}
+</style>
+<section aria-labelledby="ov-h" class="ov" id="overview">
+<div class="ov-l"><p class="ov-k">For recruiters</p><h2 id="ov-h">Rosly in 60 seconds</h2>
+<p class="ov-lead">I’m a UX design student at the University of North Texas. I study how people actually do a task, then prototype and test until the design holds up. I’m bilingual in English and Spanish.</p>
+<div class="ov-acts"><a class="ov-b1" href="https://rosly.org/files/RoslyTavarez_Resume.pdf" rel="noopener" target="_blank">Résumé (PDF)</a><a class="ov-b2" href="mailto:roslytav@gmail.com">roslytav@gmail.com</a><a class="ov-b2" href="https://linkedin.com/in/roslytavarez" rel="noopener" target="_blank">LinkedIn</a></div></div>
+<dl class="ov-card">
+<div><dt>Looking for</dt><dd>A UX or product design internship for summer 2027. Remote, Denton, Connecticut or New York.</dd></div>
+<div><dt>Start with</dt><dd><a href="#freshroute">FreshRoute</a>, an iPad app that tells food pantries when a delivery will arrive and how long cold food was out. I coordinated a team of four from field research to a working prototype and a heuristic review.</dd></div>
+<div><dt>Also see</dt><dd><a href="#focus-mode">Focus Mode</a>, solo, tested with six students. <a href="#choretap">ChoreTap</a>, solo, with a working web prototype. <a href="#reverdi">ReVerdi</a>, for L’Oréal Brandstorm 2026, backed by a 75-person survey.</dd></div>
+<div><dt>Experience</dt><dd>UX designer at Kickstart Marketing Lab Foundation, where I led a website redesign from stakeholder needs to annotated Figma specs. Adobe Student Ambassador. Union Arts associate at UNT.</dd></div>
+<div><dt>Tools</dt><dd>Figma, FigJam, Miro, Framer, Adobe Creative Cloud, Blender, HTML and CSS.</dd></div>
+<div><dt>School</dt><dd>BFA in UX Design with an advertising minor, expected May 2029. GPA 3.8, President’s List, Voertman-Ardoin Scholarship in Art.</dd></div>
+</dl>
+</section>
 <a class="plate fr" href="#freshroute"><div class="art"><img alt="" class="im" src="wk-fr.webp"/><p class="t tl">Live delivery tracking, receiving and cold-chain proof for food pantries.</p><p class="t tr">Project coordinator<br/>Team of four</p><h2 class="t"><span>FreshRoute</span></h2><div class="shot"><img alt="FreshRoute map screen guiding a driver to a pickup" src="s-fr2.webp" width="620" height="465" decoding="async"/></div><div class="t bl"><p class="qt">Know when the food gets here.</p><span class="see">see the case study<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 200 34"><path d="M3 19C42 9 92 7 168 13c10 1 19 1 27 0" pathlength="1" stroke-width="2.4"></path><path class="b" d="M181 4c5 3 10 6 15 9-6 4-11 8-15 13" pathlength="1" stroke-width="2.4"></path></svg></span></div></div></a>
 <a class="plate fo" href="#focus-mode"><div class="art"><div class="card"><h2 class="a"><span>Focus</span></h2><h2 class="z"><span>Mode</span></h2><p class="t tr">Sole UX designer<br/>and researcher</p><div class="t mid"><p>Meets students at the moment they start avoiding an assignment, and gets them moving with one small step.</p></div><div class="t bl"><span class="see">see the case study<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 200 34"><path d="M3 19C42 9 92 7 168 13c10 1 19 1 27 0" pathlength="1" stroke-width="2.4"></path><path class="b" d="M181 4c5 3 10 6 15 9-6 4-11 8-15 13" pathlength="1" stroke-width="2.4"></path></svg></span></div><div class="shot"><img alt="Focus Mode timer and steps inside Canvas" src="s-fo2.webp" width="620" height="465" decoding="async"/></div></div></div></a>
 <a class="plate ct" href="#choretap"><div class="art"><img alt="" class="im" src="wk-paper.webp"/><h2><span class="vh">ChoreTap</span><canvas aria-hidden="true" data-st="c"></canvas></h2><p class="t sd2">UX designer, solo project</p><div class="t mid"><p class="wide">A sticker on the bin, a tap when it’s done, and the whole house knows.</p></div><div class="t bl"><span class="see">see the case study<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 200 34"><path d="M3 19C42 9 92 7 168 13c10 1 19 1 27 0" pathlength="1" stroke-width="2.4"></path><path class="b" d="M181 4c5 3 10 6 15 9-6 4-11 8-15 13" pathlength="1" stroke-width="2.4"></path></svg></span></div><p class="t br2 qt">Tap it where the<br/>chore happens.</p><div class="shot"><img alt="ChoreTap home screen" src="s-ct0.webp" width="460" height="702" decoding="async"/></div></div></a>
@@ -1007,7 +1041,7 @@ const open=()=>{if(st)return;st=1;hi.classList.add('r');en.classList.add('dn');t
   T(()=>{en.classList.add('up2');puff(900,.9,.3,{to:2200,q:.5,atk:.25});grains(10,.7,900,2600,.35)},1000);T(()=>{en.classList.add('fwd');S.card.down();T(()=>{if(!calm&&st<3)grains(34,2.2,2600,6000,.12)},800)},2080);T(()=>{st=2;cm.tabIndex=0;cm.focus({preventScroll:true,focusVisible:false})},3000)};
 en.onclick=e=>{if(e.target.closest('.open'))return;open()};en.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!st){e.preventDefault();open()}};
 en.onpointerenter=e=>{if(!st&&e.pointerType==='mouse')S.paper.up()};
-cm.onclick=leave;hi.querySelector('.skip').onclick=()=>{tap();leave()};addEventListener('keydown',e=>{if(e.key==='Escape'&&st<3)leave()});addEventListener('hashchange',()=>{if(st<3)leave()})}}
+cm.onclick=leave;hi.querySelector('.skip').onclick=()=>{tap();leave()};hi.querySelector('.fast').onclick=()=>{tap();leave();setTimeout(()=>{const o=document.getElementById('overview');o&&o.scrollIntoView({behavior:'instant'})},calm?60:700)};addEventListener('keydown',e=>{if(e.key==='Escape'&&st<3)leave()});addEventListener('hashchange',()=>{if(st<3)leave()})}}
 
 // light on the foil follows the cursor
 const main=$('main'),sh=$('.sheen');
